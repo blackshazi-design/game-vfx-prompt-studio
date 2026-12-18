@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>VFX Studio 8 · 技能设计工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f4;color:#162e33;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--t:#006d60;--edge:#dce4e4}header{background:white;border-bottom:1px solid var(--edge)}header>div,main{margin:auto;max-width:1450px;padding:0 3.2%}header>div,.row,.tools,nav,.tabs,.wrap,.brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row,header>div{justify-content:space-between}header>div{min-height:76px;padding-block:12px}.brand{font-size:21px;font-weight:750;letter-spacing:-.8px}.tag,b.small{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1px}.tag{padding:4px 8px;color:var(--t);background:#d9f5e9;border-radius:5px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d5dfdf;background:#fff;border-radius:8px;min-width:0;padding:9px 11px}button,select{cursor:pointer}button{font-weight:550;transition:.16s;line-height:1.45}button:hover,select:hover{border-color:#55a699;background:#effbf6}button.sel,.sel{background:#dff7ed;color:#006658;border-color:#6ac5ad}button.primary{background:#006d60;color:white;border-color:#006d60}button.primary:hover{background:#015b50}button:disabled,:disabled{cursor:not-allowed;opacity:.55}:focus-visible{outline:3px solid #57c5ac;outline-offset:2px}
+main{padding-bottom:60px}.bar{margin:22px 0 18px}nav{padding:4px;background:#e0e7e7;border-radius:12px;gap:2px}nav button,.tabs button{background:transparent;border-color:transparent;color:#51646a}nav button[aria-pressed=true]{color:#12393a;background:white;box-shadow:0 2px 5px #132d3915}nav button{padding:9px 20px}h1,h2,h3,p{margin:0}h2{font-size:17px}h3{font-size:14px}p,.hint,small{font-size:12px;color:#586f75}.shell{display:grid;grid-template-columns: minmax(395px, .91fr) minmax(455px,1.2fr);gap:20px;align-items:start}.shell>*{min-width:0}.card,details{background:#fff;border-radius:15px;border:1px solid var(--edge);margin-bottom:12px;box-shadow:0 2px 3px #123c4503;overflow:hidden}.pad,.body{padding:20px 22px}.body{padding-top:0}summary{cursor:pointer;font-size:15px;font-weight:650;padding:17px 22px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋';float:right;color:#608281}details[open]>summary:after{content:'－'}summary b{font-size:12px;font-family:monospace;color:#067e70;margin-right:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.full{grid-column:1/-1}label.field{display:grid;gap:5px;font-size:13px;color:#456066;min-width:0}label.field>*{width:100%;font-size:14px;color:#163439}input[type=range],input[type=checkbox]{accent-color:#087b68}textarea{resize:vertical;line-height:1.65}select{max-width:100%;text-overflow:ellipsis}.wrap button,.thin{padding:6px 10px;font-size:13px}.wrap{gap:6px}.sw{display:flex;overflow:hidden;border-radius:4px;min-width:74px;margin-top:3px}.sw i{flex:1;height:12px}
+.art{position:relative;background:#0b202a;color:#fcfffa;isolation:isolate;min-height:188px;padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between;gap:25px}.art svg{position:absolute;right:0;top:0;height:100%;width:100%;z-index:-1}.art h1{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.7px;line-height:1.2;max-width:83%;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 15px #08232f}.art b{color:#93efd9;font:600 11px monospace;letter-spacing:2px}.art small{color:#e3f7f3;font-size:13px}.rail{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}.rail button{font-size:12px;padding:6px 8px;max-width:100%;overflow-wrap:anywhere}.rail i{font:11px monospace;color:#138677;margin-right:5px}.panel{border-radius:9px;background:#f0f7f5;padding:12px 14px;margin-top:10px;font-size:13px;overflow-wrap:anywhere}.suggest{border:1px solid var(--edge);border-radius:10px;padding:12px;margin-top:12px}.suggest button{font-size:13px;text-align:left;margin-top:6px;width:100%}.tabs{border-bottom:1px solid var(--edge);gap:5px;margin-bottom:16px}.tabs button{border-radius:0;padding:7px 9px 12px;border-bottom:2px solid transparent}.tabs [aria-pressed=true]{color:var(--t);border-bottom-color:var(--t)}#result{width:100%;background:#f8faf9;font-size:13px;line-height:1.75;min-height:270px;margin:12px 0}.notice{background:#fff2d5;color:#704a07;padding:12px 16px;border-radius:8px;margin:0 0 12px;font-size:13px;overflow-wrap:anywhere}.notice:empty{display:none}.qa{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;border-bottom:1px solid var(--edge);padding:9px 0;font-size:13px}.qa select{font-size:13px;padding:6px}.right{position:sticky;top:12px}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#123739;color:#fff;padding:12px 20px;max-width:90vw;border-radius:10px;z-index:2;box-shadow:0 6px 22px #0002}#toast:empty,[hidden]{display:none!important}#preview{width:100%}.right:has(#qa:not([hidden])){position:static}.gap{margin-top:12px}.foot{font-size:12px;color:#5c7375;text-align:center}.rule{height:1px;background:var(--edge);margin:16px 0}
+@media(max-width:960px){.shell{grid-template-columns:1fr}.right{position:static}nav button{padding:9px 13px}.bar{margin:14px 0}.pad,summary,.body{padding-inline:16px}.shell{gap:0}.art{padding:20px}.tools button{font-size:12px;padding:7px 9px}}
+@media(max-width:500px){.grid{gap:10px}nav{width:100%}nav button{flex:1;padding:9px 0;font-size:13px}.grid label{font-size:12px}.field select{font-size:13px}.art svg{opacity:.72}.tabs button{font-size:13px}.brand{font-size:19px}}
+</style></head>
+<body><header><div><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0b3638"/><path fill="#8dffcc" d="M7 26L14 13l5 6L34 6l-9 21-5-6-8 11 3-10Z"/></svg>VFX Studio <span class="tag">8.0 RC1</span></div>
+<div class="tools"><button id="load">读取</button><button id="save">保存</button><button id="import">导入 JSON</button><button id="export">导出 JSON</button><input hidden id="file" type="file" accept=".json,application/json"></div></div></header>
+<main>
+<div class="row bar"><nav id="modes" aria-label="工作模式"></nav><div class="tools"><select id="cases" aria-label="载入案例"></select><button id="undo">撤回</button><button id="reset">重置本页</button></div></div>
+<div id="notice" class="notice"></div>
+<div class="shell"><section><div id="fields"></div><details><summary><b>V7</b>固定案例预演 · 故障代码粒子炮</summary><div class="body">
+<svg viewBox="0 0 440 200" id="preview"></svg><div class="row"><span id="phaseLabel"></span><input aria-label="案例阶段" id="phase" type="range" min="0" max="7" value="0"></div><div class="tools gap"><button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button><button id="pr">重置</button><label><input id="pg" type="checkbox" checked>辉光</label><label><input id="pt" type="checkbox" checked>断片</label><label><input id="pm" type="checkbox" checked>方向</label></div><p class="gap">保留的八阶段示意，与当前设计无关。</p></div></details></section>
+<aside class="right"><div class="card">
+<div class="art"><svg viewBox="0 0 700 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sea" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#0d202e"/><stop offset="1" stop-color="#09424a"/></linearGradient><linearGradient id="shine"><stop stop-color="#73abc5" stop-opacity="0"/><stop offset=".73" stop-color="#71ffdb"/><stop offset="1" stop-color="#e5ee96"/></linearGradient><radialGradient id="spark"><stop stop-color="#ffe2a0" stop-opacity=".8"/><stop offset="1" stop-color="#13d7b1" stop-opacity="0"/></radialGradient></defs><path fill="url(#sea)" d="M0 0H700V200H0z"/><g id="trails"></g><circle cx="551" cy="83" r="85" fill="url(#spark)"/><path fill="#fffad9" d="M551 30Q552 80 598 82Q553 83 550 136Q549 86 505 84Q548 81 551 30Z"/></svg>
+<b id="edition"></b><h1 id="title"></h1><small id="subtitle"></small></div>
+<div class="pad"><div class="row"><h2 id="scene">阶段设计</h2><small id="ratio"></small></div><div class="rail" id="timeline"></div><div class="panel" id="inspect"></div><div class="hint gap" id="method"></div></div></div>
+<div class="card pad"><div class="tabs" id="tabs"></div>
+<div id="output"><div class="row"><select id="scope" aria-label="输出范围"></select><button id="copy" class="primary">复制当前内容</button></div><textarea id="result" spellcheck="false" readonly aria-label="设计输出"></textarea><div class="row"><small id="length"></small><button class="thin" id="download">下载 Markdown ↓</button></div></div>
+<div id="suggest" hidden></div><div id="qa" hidden></div></div>
+<div class="foot">本机离线编译 · 不调用模型 · 保存草稿后再关闭页面</div></aside></div>
+</main><div id="toast" role="status"></div><script>const D={"version":"8.0.0-rc.1","presets":{"format":["自动推荐","完整技能生命周期设定图","连续动作特效分镜图","横向弹道连续拆解图","投掷与爆炸拆解图","单体特效资产图","技能高潮主视觉","独立特效元素拆解图","技能机制示意图","自定义"],"type":["直线弹道型","持续喷射型","投掷爆炸型","范围爆发型","近战斩击型","召唤型","护盾型","治疗型","束缚控制型","冲刺位移型","持续领域型","追踪弹道型","特殊机制型"],"theme":["自动推导","数字故障","火焰","水流","冰霜","雷电","风暴","岩石","自然植物","光明神圣","黑暗暗影","空间传送","时间操控","星辰宇宙","精神幻象","糖果奶油","机械科技","音波共鸣","墨水笔触","涂鸦贴纸","玻璃晶体","幽灵灵魂","折纸","陶瓷裂釉","极光","琉璃花窗","自定义"],"medium":["自动推导","魔法书","徒手施法","法杖","魔法球","剑刃","弓箭","科幻武器","机械装置","召唤物","地面法阵","角色身体","无固定媒介","自定义"],"shape":["自动推导","球形能量","开放式柱状能量流","环形能量","弧形斩击","扇形能量","螺旋能量","锥形扩散","放射状爆发","月牙形","晶体尖刺","流体丝带","不规则能量团","拟生物形态","几何图形","像素化结构","自定义"],"motion":["自动推导","水平直线","垂直升降","抛物线","向心聚集","放射扩散","螺旋推进","环绕旋转","蛇形运动","追踪移动","扇形展开","波浪传递","空间瞬移","随机分裂","静态驻留","自定义"],"style":["风格化2D手绘游戏特效","日系动漫战斗特效","赛璐璐二维特效","高品质2.5D游戏特效","国风仙侠特效","东方水墨特效","美式卡通特效","涂鸦贴纸特效","像素艺术特效","童话幻想特效","科幻数字特效","半写实游戏特效","电影级写实特效","自定义"],"mood":["梦幻","可爱","神秘","危险","狂暴","神圣","治愈","诡异","史诗","轻盈","冰冷","华丽","幽暗","活泼","压迫","速度感","失控感","机械秩序感","空灵","优雅"],"effects":["能量光核","向心聚集光丝","蓄力震荡","发射闪光","奶油流体尾焰","能量拖尾","冲击波纹","扩张光环","侧向分流","扫描线撕裂","像素化崩解","色彩通道错位","数据缺失","阶梯像素边缘","数据拉伸","闪电电弧","晶体碎片","烟团","星形闪光","流体飞溅","空间扭曲","时间残影","魔法符文","地面法阵","粒子余烬","半透明残影","折面翻转","弧形高光","留白断口","折射色带"],"materials":["自发光能量","半透明流体","奶油状能量","白热光核","玻璃折射","晶体质感","液态能量","等离子光流","雾状能量","图形化平涂","柔和内部渐变","锐利发光边缘","局部Bloom","全息投影","金属质感","墨水晕染"],"ratio":["自动推荐","1:1","4:5","3:4","2:3","3:2","4:3","16:9","21:9","9:16","自定义"],"background":["深炭灰 #1E1E22","纯黑 #000000","中性灰 #808080","浅灰 #D9D9D9","纯白 #FFFFFF","深蓝灰 #18212C","自定义"],"labels":["中文标注","英文标注","中英双语标注","仅阶段编号","完全无文字"],"character":["统一灰阶角色线稿，仅特效有彩色","灰色人体剪影","完整彩色角色","Q版灰模角色","无角色，仅特效资产","自定义"],"mode":["美术导演深化","严格复刻","创意重构"],"output":["全部提示词","通用专业版","MJ完整设定图","MJ分阶段资产","I2V首帧+5秒分秒脚本"],"workMode":["纯VFX特效设定（V6.1.3）","动作技能组与全案（模板E/F/G）","I2V 5秒动态释放脚本"],"actionTemplate":["自动推荐","模板E：四行横带动作技能组表（白底灰带线稿）","模板F：5帧节拍连招+通栏大招双层表（全彩）","模板G1：三段商业全案（Key Art+2x4招式+底部线稿）","模板G2：三段演出全案（Key Art+2x3特效+2x4场景机制）","模板G3：四段终极全案（超长板，建议拆页或无字底图）"],"bodyArchetype":["自动推导","重甲低重心/执行系（短前摇、压迫终结）","圆润厚重/震场系（下盘稳重、惯性重砸）","轻盈敏捷/折返系（先扔再追、滑行反制）","兽人/翻滚借力系（生理特征发力、翻身抡器）","礼仪道具/反差反制系（生活道具连招）","人偶机关/悬丝系（关节提线、几何舞台）","法系优雅/音律施法系（凝符回旋、光束展阵）","自定义"],"actionBeats":["低重心起手","前摇短","先缩再冲","先扔再追","翻身借力","折返停摆","轨迹漂亮","刀路清晰","落点重","命中停半拍（Hitstop）","停顿狠","滞空残留","特效克制点缀"],"i2vScript":["自动匹配","脚本1：重器翻滚砸地流（固定跟拍，0-1s翻滚→2s疾冲→3s腾空举器→4s重砸定格）","脚本2：特写拉远展阵流（半身特写→2s急拉全景Zoom-out→3-4s睁眼操偶定格）","脚本3：重刃劈斩爆汁流（低机位仰拍，前冲→通天重劈→收势+巨浪滞空残留）","脚本4：法系回旋发射流（全身正视角，凝符→转身拉轨→横向光束→张臂展阵）","脚本5：灵巧踏浪特写喷射流（抛物起手→1s脚踝特写切镜→踏浪→腾空喷射+前景飞物→俏皮收势）"],"i2vAnchor":["自动锁定","双手稳握重器（高稳定性防畸变）","大轮廓鲜明特色道具/长刃（高辨识防漂移）","无手持武器纯手势与光效（零武器穿帮）","自定义"],"part":["自动匹配","纯动作","动作为主","动作与特效平衡","特效为主","纯特效","动作＋单阶段点缀"],"artPath":["自动比较","机制强化","轮廓突破","主题变形"],"board":["自动排版","A · 轨迹分区","B · 连续关键帧","C · 六步角色连招","D · 黑框机制","单图高潮","自定义"]},"palettes":{"奶油糖果彩虹":["#F0A8CD","#F8DFA6","#ADE6CB","#D4BAED","#FFF5DF"],"赛博红青":["#FF245F","#FF4CC3","#12E6EE","#155AC9","#FFFFFF"],"幽蓝冰晶":["#2468D6","#82B8FA","#A9E6F6","#C6BAF6","#F0FFFF"],"紫色秘术":["#44206F","#8757DA","#CF8AFC","#6150C8","#F2DAFF"],"神圣金白":["#A87C34","#E7B849","#F6D98B","#FFF0CE","#FFFFFF"],"烈焰橙红":["#8B2020","#EA4828","#FF8A25","#FFD054","#FFF4CD"],"自然翡翠绿":["#1E6653","#56BA7E","#A5DA73","#D4ECA3","#F5FBE2"],"星空蓝紫":["#232D76","#6255C8","#9A7BEC","#78C3F5","#E3EBFF"],"暗影黑红":["#18141E","#48202F","#922840","#D63A53","#FF8691"],"梦幻粉紫":["#DB80BC","#F2AEDC","#CFB2F1","#A9D7EF","#FFF0FA"],"荧光撞色":["#EF42E7","#C9F526","#21E3DE","#7349F1","#FFF669"],"东方青金":["#184C50","#4F9E96","#97D2BF","#C6A463","#F9E5B6"],"水墨黑白":["#151515","#424242","#898989","#C5C5C5","#FFFFFF"],"极夜莓紫":["#391768","#763CC8","#967AFF","#EC83F0","#FFEEDD"],"珊瑚海":["#113956","#08B6BD","#94F5D8","#FF7669","#FFF0C0"]},"lifecycles":{"直线弹道型":["准备","初生","蓄力","发射","飞行","作用","消散"],"持续喷射型":["准备施法","能量初生","向心塌陷","极限压缩","粒子发射","过载扩散","断流衰减","完全结束"],"投掷爆炸型":["准备","生成","蓄力","抛出","飞行","命中","爆发","消散"],"范围爆发型":["区域预示","能量聚集","范围生成","爆发","衰减"],"近战斩击型":["起势","蓄势","挥击","命中","残影消散","收势"],"召唤型":["准备","召唤预兆","凝聚","成形","作用","解除"],"护盾型":["准备","能量生成","护盾展开","持续防御","解除"],"治疗型":["准备","能量生成","传递","吸收","衰减","结束"],"束缚控制型":["锁定","生成","束缚","持续","解除"],"冲刺位移型":["准备","加速","高速位移","停止","残影消散"],"持续领域型":["区域预示","领域展开","稳定循环","消退"],"追踪弹道型":["准备","生成","发射","追踪","命中","消散"],"特殊机制型":["按用户机制推导"]},"controls":{"glow":["能量自发光",80],"polarity":["运动方向约束",100],"fusion":["主题融合深度",80],"art":["特效艺术表现力",85],"bloom":["局部辉光",40],"detail":["微观细节密度",20]},"qa":["角色、道具、技能机制没有擅自改变","具备符合技能类型的准备与生成过程","发射原点或作用来源明确","向心聚集、释放与扩散方向准确","技能终止和残留消散符合原始机制","主体大形清楚且符合设计要求","核心、主体和外围能量层次明确","自发光质感或指定材质准确","主题直接参与特效形变与运动","去掉文字仍能辨认主题","视觉高潮明确，外围扩散有组织","不存在非预期的人脸、生物或角色污染","不存在无意义的重复结构与噪点","角色动作与特效形成合理因果关系","画幅与版式适合技能运动空间","关键特效完整入镜，独立资产可辨认"],"initial":{"format":"自动推荐","type":"直线弹道型","theme":"自动推导","medium":"自动推导","shape":"自动推导","motion":"自动推导","style":"风格化2D手绘游戏特效","ratio":"自动推荐","background":"深炭灰 #1E1E22","labels":"中文标注","character":"统一灰阶角色线稿，仅特效有彩色","mode":"美术导演深化","output":"全部提示词","name":"","logic":"","palette":"自定义配色","color":"","mood":[],"effects":[],"materials":["自发光能量","局部Bloom"],"extra":"","stylize":100,"chaos":0,"raw":true,"custom":{},"weights":{"glow":80,"polarity":100,"fusion":80,"art":85,"bloom":40,"detail":20},"qa":["未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查"],"workMode":"纯VFX特效设定（V6.1.3）","actionTemplate":"自动推荐","bodyArchetype":"自动推导","actionBeats":[],"actionMoves":"","i2vScript":"自动匹配","i2vAnchor":"自动锁定","i2vCamera":"","part":"自动匹配","artPath":"自动比较","board":"自动排版","seconds":5,"flair":62,"origin":"","steps":"","finish":"","gesture":"","manualArt":"","framing":"","lockAction":false,"lockFX":false,"actionPick":"","effectPick":"","onlyAt":"","dismissA":false,"dismissF":false,"fxShare":0,"allScripts":false,"exampleTag":""},"example":{"format":"横向弹道连续拆解图","type":"持续喷射型","theme":"数字故障","medium":"魔法书","shape":"开放式柱状能量流","motion":"水平直线","style":"风格化2D手绘游戏特效","ratio":"自动推荐","background":"深炭灰 #1E1E22","labels":"中文标注","character":"统一灰阶角色线稿，仅特效有彩色","mode":"美术导演深化","output":"全部提示词","name":"故障代码粒子炮","logic":"准备施法 → 能量初生 → 数据向心塌陷 → 极限压缩 → 粒子发射 → 过载扩散 → 断流衰减 → 完全结束。保持原技能机制，不新增突进或额外爆炸。","palette":"奶油糖果彩虹","color":"暖白核心，粉色、奶油黄、薄荷绿、淡紫色","mood":["梦幻","速度感","失控感"],"effects":["能量光核","向心聚集光丝","奶油流体尾焰","发射闪光","侧向分流","扫描线撕裂","像素化崩解","色彩通道错位","数据缺失","数据拉伸"],"materials":["自发光能量","半透明流体","奶油状能量","柔和内部渐变","锐利发光边缘","局部Bloom"],"extra":"故障必须直接改变能量本体，不使用ERR、404等文字表达故障。禁止实体圆柱、彩色纸片、非预期生物或人形污染。蓄力向心，释放向右，停止供能后残余能量继续前移并解体。","stylize":100,"chaos":0,"raw":true,"custom":{},"weights":{"glow":80,"polarity":100,"fusion":80,"art":85,"bloom":40,"detail":20},"qa":["未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查"],"workMode":"纯VFX特效设定（V6.1.3）","actionTemplate":"自动推荐","bodyArchetype":"自动推导","actionBeats":[],"actionMoves":"","i2vScript":"自动匹配","i2vAnchor":"自动锁定","i2vCamera":""},"actionExample":{"format":"连续动作特效分镜图","type":"近战斩击型","theme":"冰霜","medium":"剑刃","shape":"弧形斩击","motion":"水平直线","style":"风格化2D手绘游戏特效","ratio":"3:4","background":"纯白 #FFFFFF","labels":"中文标注","character":"统一灰阶角色线稿，仅特效有彩色","mode":"美术导演深化","output":"全部提示词","name":"裂铠执行系","logic":"4招标准动作组：1.低姿逼近（4帧低重心疾冲）→ 2.前踏断击（5帧短蓄力直断，命中停半拍）→ 3.横切裂铠（4帧干净利落横扫）→ 4.执行落断（4帧腾空重砸形成完整终结动作）。","palette":"幽蓝冰晶","color":"角色统一灰阶线稿配浅冰蓝发色，仅刀光与落点冰刺使用冰川蓝白点缀","mood":["冰冷","压迫","速度感"],"effects":["能量拖尾","冲击波纹","晶体碎片","烟团"],"materials":["图形化平涂","锐利发光边缘"],"extra":"严格采用模板E白底四行浅灰横带确立统一地平线；角色肢体占80%视觉权重，特效严格克制在20%仅交代刀路、爆点与落点烟尘，不遮挡关节发力。","stylize":100,"chaos":0,"raw":true,"custom":{},"weights":{"glow":80,"polarity":100,"fusion":80,"art":85,"bloom":40,"detail":20},"qa":["未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查"],"workMode":"动作技能组与全案（模板E/F/G）","actionTemplate":"模板E：四行横带动作技能组表（白底灰带线稿）","bodyArchetype":"重甲低重心/执行系（短前摇、压迫终结）","actionBeats":["低重心起手","前摇短","刀路清晰","命中停半拍（Hitstop）","落点重","特效克制点缀"],"actionMoves":"低姿逼近 | 前踏断击 | 横切裂铠 | 执行落断","i2vScript":"自动匹配","i2vAnchor":"大轮廓鲜明特色道具/长刃（高辨识防漂移）","i2vCamera":""},"i2vExample":{"format":"技能高潮主视觉","type":"冲刺位移型","theme":"水流","medium":"法杖","shape":"流体丝带","motion":"波浪传递","style":"高品质2.5D游戏特效","ratio":"9:16","background":"深炭灰 #1E1E22","labels":"完全无文字","character":"完整彩色角色","mode":"美术导演深化","output":"I2V首帧+5秒分秒脚本","name":"涟信急送·邮潮终投","logic":"5秒动态释放：轻抛火漆信封起手 → 脚踝鱼鳍踏浪滑行特写 → 侧身踏浪追踪 → 腾空跃入环形巨浪、锦鲤邮筒喷射高压水柱与漫天信封 → 轻盈落地水波荡开俏皮收势。","palette":"赛博红青","color":"橘白锦鲤暖色角色，搭配清透蔚蓝水浪、纯白浪花与红漆信封","mood":["活泼","轻盈","速度感"],"effects":["流体飞溅","能量拖尾","冲击波纹"],"materials":["半透明流体","液态能量","局部Bloom"],"extra":"纯深灰黑极简背景无场景杂物；锁定大鱼头锦鲤邮筒法杖与火漆信封轮廓不畸变；第3秒安排一封信飞向前景镜头强化纵深感。","stylize":100,"chaos":0,"raw":true,"custom":{},"weights":{"glow":80,"polarity":100,"fusion":80,"art":85,"bloom":40,"detail":20},"qa":["未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查","未检查"],"workMode":"I2V 5秒动态释放脚本","actionTemplate":"自动推荐","bodyArchetype":"轻盈敏捷/折返系（先扔再追、滑行反制）","actionBeats":["先扔再追","轨迹漂亮","落点重","滞空残留"],"actionMoves":"轻跳提速 | 斜向滑行 | 抛信追踪 | 邮潮终投","i2vScript":"脚本5：灵巧踏浪特写喷射流（抛物起手→1s脚踝特写切镜→踏浪→腾空喷射+前景飞物→俏皮收势）","i2vAnchor":"大轮廓鲜明特色道具/长刃（高辨识防漂移）","i2vCamera":"0.0-0.5s正面中景 → 1.0s推近脚踝鱼鳍踏浪局部特写 → 1.5-3.0s拉回中景跟拍腾空巨浪喷射（前景飞信） → 3.5-5.0s平稳落地定格"}},docs={"core":"## 1. 输入与权限\n七项基础输入：设计形式；技能名称/类型/属性；技能逻辑（施法媒介、准备、蓄力、作用、结束）；主体轮廓；运动轨迹；颜色/光效/材质/元素；氛围。额外配置：角色表现、风格、画幅、背景、标注语言、特殊要求、输出模式、MJ参数；V7.0 可选扩展：工作模式、动作版式模板、角色体型发力流派、打击感节拍标签、自定义招式名列表、I2V 运镜脚本与武器锚点。空白字段按类型推荐，已明确的输入优先；对冲突做出说明，不将多选元素机械堆积。区分用户锁定项、自动推导项与可选方案。\n- 严格复刻：不改变角色、道具、阶段、机制、主体、方向或色彩，仅补全视觉执行。\n- 美术导演深化（默认）：锁定用户原始机制及明确视觉约束，深化动作、能量、节奏、主题、光效、排版，不新增机制。\n- 创意重构：可提出替代方案，但须独立列出所有偏离原案的改动，原案与新案不能混淆。\n\n## 从机制到可读画面\n按原案列出触发条件、原点、离开原点的证据、作用对象、终止条件。纯动作将能量链换成接触点—支撑转移—动作极值—缓冲。动作、能量与摄影机分别描述，不能用镜头移动伪装角色位移。多方案内部按机制准确、轮廓辨识、主题独特、阶段可读与实现风险比较；严格复刻不发散。只有明确要求比较才展开落选方案。\n每段附可检查的前后状态变化。瞬发可合并，长循环写入循环、保持和退出。作用范围与视觉外围分离，严禁擅加位移、控制、伤害、爆炸或数值。遇到用户自己的阶段表以它为准。参考图只复用获准的属性。","action":"# 身体与节拍\n先画无特效的全身剪影，检查支撑脚、骨盆位置、肩胯相位、视线、手中道具与地线。每格一个可辨姿势。纯动作时，以下模板只借用构图，所有发光、烟尘、残影和能量权重归零。题材、招数、帧数和占比均以用户指定为准。默认不增加新招。\n### 5.1 动作版式模板库（E / F / G1 / G2 / G3）\n- **模板 E｜四行横带动作技能组表（3:4 竖版，动作开发首选）**：\n  - 版式：纯白底 + 4 条浅灰水平横带（确立统一地平线）；顶部为流派标题与 1 句核心战斗风格简介。\n  - 结构：每行 1 个独立招式（4–5 个连贯关键帧），严格遵循动作游戏 4 招配比——第 1 行「起手/拉近距离」→ 第 2 行「中段破防/位移借力」→ 第 3 行「横向清场/反制控制」→ 第 4 行「高空/重砸终结大招」；每行角落配 1 句 8–12 字动作导演短评。\n  - 权重：**角色动作 80% / 特效 20%**，角色以清晰线稿灰模为主，特效仅用单/双色点缀刀路、爆点与落点烟尘。\n- **模板 F｜5 帧节拍连招 + 通栏大招双层表（4:3 或 3:4）**：\n  - 版式：上排 5 帧横排彩色连招（每帧下方配招式名 + 上方配极简节拍词，如 `低重心起手 / 前摇短 / 落点重 / 轨迹漂亮 / 停顿狠`）+ 下排 1 条横向通栏大招释放。\n  - 权重：**角色 50% / 特效 50%**，上排演动作节拍，下排通栏彻底释放大范围流体/地面塌裂特效。\n- **模板 G1｜三段式动作商业全案板（2:3 或 3:4 竖版）**：\n  - 顶部深底大招高潮 Key Art + 中部深底 2×4 全彩独立招式库（8 招）+ 底部纯白底 6–8 帧黑白线稿关键帧草图。适合近战/重器/战士类给动画师与原画师对照。\n- **模板 G2｜三段式演出机制全案板（2:3 或 3:4 竖版）**：\n  - 顶部深底大招高潮 Key Art + 中部深底 2×3 透明底核心技能态 + 底部 2×4 独立黑框场景化机制招式（含深灰受击敌人与机关/道具交互）。适合法系/人偶/控制演出型角色。\n- **模板 G3｜四段式终极全案板（超长竖图，强制防糊字规则）**：\n  - 融合「顶 Key Art + 2×4 招式库 + 浅灰底 5 帧连招条 + 底部通栏大招」。\n  - **【超长板文字过载红线】**：单张四段超长板内含近 20 处中文小字，极易触发 AI 偏旁错字与糊字。引擎在编译模板 G3 时，必须默认建议「拆分为上下两页独立出图（上页 Key Art + 2×4 招式库，下页 5 帧连招 + 通栏大招）」或「启用纯无字/仅数字编号底图模式，后期排版补字」。\n\n### 5.2 动作导演 5 条检查点\n1. **体型与生理特征发力 DNA**：重甲重器突出低重心、短前摇与压迫停顿；圆润厚重体格突出下盘稳重与惯性重砸；轻盈体格突出跳步折返与借道具反制；兽人将刺背/尾翼等生理特征纳入发力；生活道具流突出反差礼仪节奏。\n2. **地平线对齐锁**：模板 E / F 必须为每行建立统一的浅灰横带或地面基准线，确保跳跃腾空高度、低重心伏地与落地缓冲的垂直落差直观可读。\n\n3. 特效只在可读的空隙点缀。E 默认约 20%，可向 35% 调整，按关节遮挡及用户指定修正。摄影机和角色的动向分别核对。\n4. **打击感节拍词库**：优先选用工业化动作节拍标注——起手（`低重心起手 / 前摇短 / 先缩再冲 / 先扔再追`）、过程（`轨迹漂亮 / 刀路清晰 / 翻身借力 / 折返停摆`）、终结（`落点重 / 命中停半拍 / 停顿狠 / 滞空残留`）。\n\n5. 默认四字短名，自动命名去重。用户提供原名时完整保留，重名提示并加格号区分，不擅改名。","vfx":"## 2. V6.0 继承引擎（纯 VFX 与通用底座）\n1. 需求锁定：区分实体几何、能量包络、运动轨迹、实际作用范围。用户说柱状不默认实体管；如明确实体则保留。\n2. 生命周期：从无到有、准备、初生、聚集、蓄力、释放、传播/作用、持续（适用时）、停止、衰减、归零。按机制合并或扩展，瞬发不强行蓄力，持续领域不强行弹道，不预设每项都需八帧。\n3. 能量源：设计施法媒介、生成位置、聚集点、发射原点、传递关系。点位可追溯；施法动作与能量有明确因果。\n4. 动作导演：角色姿态、重心、反作用、收势符合机制；保持角色、服装、道具、比例、视角和方向一致。角色仅作参照时遵循灰阶设定；独立资产不擅自加角色。\n   - 【V6.1.2 补丁｜动作驱动分流规则】：区分「站桩施法类」与「身体驱动类」技能。直线弹道、持续喷射等站桩施法类沿用左侧锚点与全局源头解耦；近战斩击、冲刺位移等身体驱动类严禁在全局段锁定僵硬中立站姿，必须逐格绑定大开大合的躯干拧转、重心下压、跨步旋身、急停滑刹与随挥收势（Follow-through）剪影，由肢体发力真实驱动特效方向。\n   - 【V6.1.3 补丁｜双角色互动分层】：涉及控制、束缚、绞杀或单体受击反馈的技能（如模板 D / G2），可授权在目标区加入更暗一层的「深灰色扁平无五官受击敌人剪影」，与浅灰线稿施法者形成明确明度区分，避免角色串台。\n5. 运动包络：核心方向稳定、主体形态清楚、边缘及开放/封闭结构符合用户指定材质。以运动形状替代不必要的实体几何。\n6. 能量传递与扩散：核心区（最高亮度/方向）、主体区（主要形态）、外围区（组织化分流与衰减）；五层执行为核心、主体、运动、辅助、点缀。视觉扩散不等于伤害判定范围，未经确认不定义伤害数值或作用判定。\n7. 视觉节奏：建立阶段之间强弱、大小、密度和速度的明显差别，高潮分配充足画面空间；不要让每一帧都成为释放状态。\n8. 终止：根据机制表现供能停止、媒介熄灭、残余运动/解体/吸收、透明度或亮度衰减、最终归零或用户指定驻留状态。持续喷射可在源头熄灭后残余前移，非通用强制规则。\n9. 主题 DNA：主题必须参与主体形态、边缘、材质与动态，非文字标签；参考图只提取被指定的内容。\n10. 智能画幅与机位：按运动方向、关键帧数量及空间占用选择，用户指定比例优先。准备阶段紧凑，发射/高潮宽大，衰减与结束独立可读。必要时多页。主体不得无意裁切。标注不属于特效。完全无文字时去掉标题、编号、文字；仅阶段编号时只保留编号。背景遵循输入。\n    - 【V6.1.2 补丁｜近战与空间技能视角升级】：直线弹道与横向喷射适用纯侧面或微斜侧机位；近战斩击、范围爆发、束缚控制及大跨度位移技能，默认升级为「3/4 微俯动态视角」，保留近大远小透视压缩与空间包裹感，防止弧形/立体特效被拍扁。\n    - 【V6.1.3 补丁｜复杂多元素防挤压（母版先行原则）】：当单个技能同时包含“双角色 + 巨型召唤物/巨手 + 密集细丝 + 复杂受击爆裂”等高密度元素时，禁止在窄小多格模板（如模板 D）中硬塞全部细节导致图形大形萎缩、退化为僵硬细线或套路素材；引擎必须优先提示压缩风险，并建议先生成单张大画幅纯视觉高潮母版锁定高级图形审美与光影材质，再收敛进多格建档表。\n\n## 3. V6.1 四个精修模块（默认启用）\n\n### Energy Rendering / 能量渲染\n- L1 发射光核：局部峰值；L2 主能量：内部亮度梯度；L3 主体流体或其他指定材质：柔和过渡及适当透明度；L4 主题形变：锐利或符合材质的边缘；L5 外围：亮度/密度递减。\n- 自发光与选择性 Bloom，保留边缘与暗部间隙，不全局过曝、雾化。避免能量误画为纸片、塑料、玻璃或管壳，除非明确指定；不强迫非发光材质发光，不将二维风格改为写实3D。\n- 【V6.1.1 补丁｜非实体流光正向词脱敏（防灯管化）】：开放式柱状能量流、流体丝带或非实体光束，正向描述严禁使用 `cylinder` / `cylindrical` / `tube` / `rod` / `straight bar` 等硬几何词，改用 `undulating fluid torrent`、`variable width`、`frayed wispy outer edges` 等有机动态词。\n- 【V6.1.2 补丁｜暗部压衬与多层嵌套设计语言】：深底自发光技能默认在主能量内侧或背光切面压入高纯度暗部冷/暖底影（Dark-value shadow backing），构建“极细高光外锋 + 宽窄剧变主体切面 + 负空间速度撕裂副浪 + 大小悬殊碎簇”四层嵌套结构。\n- 【V6.1.3 补丁｜浅灰/非暗底材质切换】：当背景为中性浅灰、纯白或浅色（如模板 A 涂鸦贴纸风、模板 E 动作线稿表）时，自动关闭重度 Bloom 辉光防发白发虚，切换为清晰图形平涂、粗黑描边、半调网点暗部压衬或纯白模切贴纸外白边。\n- 【V6.1.3 补丁｜审美防翻车红线（反漫画化 / 反页游堆料 / 反全息线框）】：\n  1. 严禁为“去油腻”而对发光类技能写入 `matte`、`flat paper`、`editorial manga` 等词，避免关闭能量渲染退化为平面黑白红漫画。\n  2. 严禁对暗黑/奇幻技能默认堆砌“单调纯蓝雷达线框”“深红+土豪金+柔边绿烟”“油腻 3D 漆木/青铜齿轮”或“套路化亡灵绿手绿雾”；高阶人偶/悬丝类优先将关节与机关融入角色自身结构或通透几何光阵，而非外挂笨重实体巨手。\n- 【V6.1.3 补丁｜因果分色与冷暖情绪锁】：包含“施法压迫”与“受击毁灭”双层因果的技能，严禁单色涂满全程；必须按时间轴拆分色温（前段锁定极冷压迫色、零暖色；仅在目标受击切割/爆裂瞬间引爆高饱和暖色冲击）。使用阴森冷绿时须显式排除 `yellow-green / acid lime`。\n\n### Motion Polarity Lock / 运动极性\n- 每阶段定义起点、终点、方向、速度趋势、空间范围变化与结束条件。蓄力用收缩形态、密度梯度和向心卷曲趋势表达，释放定向或按机制扩散。不要把向外喷射当蓄力。停止供能后不能继续从同一源生成，除非用户机制允许。\n- 【V6.1.1 + V6.1.3 补丁｜分区去图解化锁（箭头放行边界）】：主特效动作分格内严禁使用“箭头感”“指向性箭头”等元词，并显式封杀白色矢量箭头与虚线；仅在「技能机制示意图」、模板 A 的「底部抛物线轨迹栏与 C 位材质引线」、以及模板 D 的「底部独立纯白矢量 Hitbox / 轨迹小图标」中分区放行，且须明确箭头单向性（防双向箭头或方向反转）。\n- 【V6.1.1 补丁｜相对强度阶梯锁】：多段蓄力与收尾必须写出相邻阶段的相对亮度与体积对比，防止蓄力倒挂或断流瞬间发灰过暗。\n\n### Theme Fusion Quality / 主题本体融合\n- 自动选2–4种核心主题形变机制，融入生成、主体、边缘、运动、衰减；不要只添加外围符号。大小形状具有尺度和节奏变化，保留大形和有组织中形。去除标题与说明后仍可辨主题。\n- 【V6.1.1 补丁｜负空间镂空锁】：数据缺失、干刷飞白、冰裂纹或速度撕裂必须明确为“透出纯色背景底色的真实负空间镂空”，禁止画成表面不透明黑块贴片。\n- 【V6.1.2 补丁｜去模板化主题高潮锁】：高潮阶段禁用呆板规则对称圆环或通用十字光，强制生成主题专属不对称构型。\n\n### Anti-Pollution Lock / 主体防污染\n- DELETE → GROUP → SIMPLIFY → VARIATE。先删除未指定人形、动物、面孔、实体壳、重复纹理、无意义粒子；归并同类；简化重复；仅对必要结构做变化。不新增补偿装饰。\n- 【V6.1.3 补丁｜强先验主题防污染清单】：东方水墨主题显式排除书法汉字、篆书符咒、印章与龙凤神兽幻觉；涂鸦贴纸风显式排除 `BOOM/POOF/FART` 等英文漫画拟声词及爆炸核心长出非预期鬼脸；机关/法阵主题显式排除伪英文字母与雷达 UI 刻度。\n- Detail Budget Lock：先定主次和细节预算，控制微观细节。已经通过的部分冻结，仅修失败项。达到停止条件则停止迭代。\n\n## 变体检验\n让题材改变运动本身。糖霜先卷边变紧，离手处拉细并断开，落点压扁后翻起厚边。墨迹先蓄成浓边，铺开后留下干笔空隙。数字故障让能量轮廓缺行与错位，禁止用代码文字替代。纯特效把人体部位改为空间坐标或介质边缘，去掉所有人物。固定色卡或平涂要求高于默认冷暖分色与发光建议。","association":"# 双向推荐\n先列已锁定内容。只输出未锁定一侧的建议，标记未采纳、局部采纳、已采纳、拒绝。已拒绝不重复推送。同一阶段只允许一个主要视觉事件。\n- 动作推特效。根据接触或分离时刻、末端速度、负空间找介入窗口。例如邮差松手时只在指尖与信封之间留一掌宽的弯水弧，前后格清空，禁止遮住信封。\n- 特效推动作。根据原点、尺寸、传播方向和持续时间反推支撑方案。腰际音环可用旋身展开或原地指挥，保持相同角色母版、尺度和最终音环。拒绝后不改变原构图。\n- 同时锁定时不给替换方案，指出相互干涉的具体阶段。局部采纳仅加入指定效果或动作，不能连带应用整套候选。\n\n验收邮差三姿时，收势格宜让离手信封仍在画内，以同一地平线直接比较两格的水平间距；若用户要求飞出画面则遵循用户。\n","layout":"## 4. 纯 VFX 类型适配与模板 A–D\n以下为推荐，不替代输入。直线/持续喷射/追踪：水平宽幅16:9或21:9；投掷爆炸：2:3或3:4；范围爆发：1:1、4:5或3:4（3/4微俯视角）；近战斩击：16:9或3:2（3/4微俯视角）；召唤：2:3或3:4；护盾：1:1或3:4；治疗：3:4或16:9；控制：3:4或16:9；冲刺位移：21:9或16:9；持续领域：1:1或16:9；特殊机制自适应。\n- **模板 A（投掷物 4 区拆解表，3:4）**：主区扁平中性浅灰底（上排待机道具特写 + 飞行拉尾态，中区 C 位主爆炸配 2–3 条细白材质引线）+ 底部独立深灰横栏（Q 版纯灰无五官小人抛投 + 白色抛物线/多段弹跳轨迹箭头 + 落地缩小版爆炸范围）。\n- **模板 B（纯黑底 4 阶段时间轴，16:9 或 2:3 四行均分）**：纯黑底最大化强发光与长射程表现。\n- **模板 C（深炭灰 6 步角色连招分镜，3:4）**：单色浅灰线稿角色 + 黑色细横线三行六格 + 发光手绘特效。\n- **模板 D（全景策划 5 段表，3:4）**：深炭灰外框 + 独立纯黑矩形内框与均匀间距（特效严禁越界），顶部左上角大标题 + 15 字内单行简介（右上留白），中部 2+2+1 五段状态机（可含深灰受击敌人剪影），底部 5 格纯黑底方形独立资产与纯白矢量 Hitbox/轨迹拆解栏。\n\n版式尺寸、行数、角色与装饰均为样例。按轨迹包围盒和阅读顺序调度，长横向运动给前方留白，竖向跃动给顶部留白。复杂画面先用高潮单图验证，再决定是否拆页。纯动作或无角色场景跳过不适用的装饰与格子。","timing":"# 动态编排\n交付首帧静态描述和连续时间段脚本。以下五套为历史关键时点示例，按机制选一套或自拟。仅要求全套时展开五套。按指定总时长等比调整建议节拍，保留手填的绝对时刻。为关键点间未写明的过渡标注重心、惯性、空镜或停顿，时间从零连续到末秒，无重叠。不能把示例的角色、器物和新行为加到原案。\n### 6.1 高精细防穿帮首帧静态提示词（9:16 竖版或 16:9 横版）\n- **武器与持握手刚性锁**：首帧必须给武器极强的视觉锚点——优先采用「双手固定稳握大体积重器」「大轮廓高辨识特色道具/长刃」或「无手持武器纯手势与悬浮光核」；严禁首帧中武器被身体遮挡一半导致视频中途换手或剑变锤。\n- **极简摄影棚纯底锁**：3D 写实/半写实或 3D 卡通首帧优先建议「纯深黑底」（适合强自发光/流体飞溅）或「中性浅灰摄影棚底」（适合重物碎石烟尘），绝不添加复杂场景杂物，便于辨认姿势。\n- **起手蓄势姿态**：首帧定格在极具张力的 0.0s 起手瞬间（低重心伏姿、闭眼半身特写、或指尖点亮光核）。\n\n### 6.2 五套实测 5 秒分秒运镜脚本模板\n1. **脚本 1｜重器翻滚砸地流**（固定中景微跟拍）：0.0–1.0s 低重心缩身翻滚借力 → 1.5–2.0s 起身跨步疾冲 → 2.5–3.0s 腾空最高点双手举器 → 3.5–4.0s 垂直重砸碎石飞溅 → 4.0–5.0s Hitstop 重压定格。\n2. **脚本 2｜特写拉远展阵流**（半身特写 → 急拉全景 Zoom-out）：0.0–1.0s 闭眼半身特写、指尖点亮能量核心 → 1.5–2.0s 镜头快速拉远至全身，满屏放射光丝与地面法阵瞬间展开 → 2.5–5.0s 睁眼冷冽抬手操控，光丝高频交错定格。\n3. **脚本 3｜重刃劈斩爆汁流**（固定低机位微仰拍）：0.0–1.0s 低重心蓄势前冲 → 1.5–3.0s 垂直重劈拉出通天主题弧光与飞溅碎屑 → 3.5–5.0s 角色起身持刃定格，身后巨大半透明能量/汁液浪花保持张力滞空残留。\n4. **脚本 4｜法系回旋发射流**（固定全身正视角）：0.0–1.0s 全身待机、指尖凝聚发光主题光核 → 1.5–2.0s 优雅转身回旋拉出环绕周身的发光丝带/谱线 → 2.5–3.0s 正面定格横向发射高能光束 → 3.5–5.0s 双臂展开微浮，地面法阵与漫天微粒扩散收势。\n5. **脚本 5｜灵巧踏浪特写喷射流**（中景 → 局部特写切镜 → 中景跟拍）：0.0–0.5s 正面轻抛道具起手前冲 → 1.0s 镜头快速推近至脚踝踏浪/滑行局部特写 → 1.5–2.0s 拉回中景侧身滑行追踪 → 2.5–3.0s 腾空跃入环形巨浪、特色道具喷射高压流体与飞物（安排一枚飞向前景镜头拉出强纵深）→ 3.5–5.0s 轻盈落地水波荡开俏皮收势。\n- **I2V 负面防穿帮约束**：必须在视频脚本末尾显式锁定「角色服装、面容、武器轮廓与持握侧全程严格一致，禁止中途换手、禁止武器变形/凭空多出副武器、禁止肢体穿模或背景突变」。\n","adapters":"## 7. 模型分工与提示词编译\n- 通用专业版（GPT / Image 2 / Nano Banana Pro）：输出可独立使用的中文完整提示词。最终正文严禁残留十六进制色号、英文括注、`[ ]` 占位符或紧贴引号渲染文字的镜头备注；严格执行分区禁箭头、逐格差异化动作、因果分色、非实体脱敏与招式名去重。Nano Banana Pro 精修时注明参考图职责和仅修改项，冻结已通过设计。\n- MJ 整图：英文可视化词汇，先描述主体及视觉语言，再明确动作/空间/关键阶段/版式。默认 stylize 100、chaos 0、raw 按用户设置。**严禁指定任何 MJ 模型版本（不输出 --v、--niji 版本）**。--no 只使用与机制一致的排除项。\n  - 模板收敛边界：MJ 在单图高潮母版、16:9 三行、模板 A（3:4）与模板 E（四行线稿探索）表现优秀；但在模板 D / G2 / G3 这类多文字高密度全案板上极易网格崩坏或糊字，建议 MJ 优先跑高潮 Key Art / 独立资产，由 GPT/Image 2 承担多格建档。\n- MJ 分阶段独立资产：每组仅一个明确视觉任务，建议先探索高潮母版再统一建档；断流/衰减资产必须显式写出「媒介熄灭 + 暗部断开间隙」。\n- I2V 动态脚本：同时输出「首帧高精细静态提示词（中英双版）」+「指定时长分秒运镜与动作脚本（中英双版）」。\n- 默认按所选工作模式输出对应组合；尊重用户选择。没有图像/视频工具时，不声称实际绘制、渲染或测试成功。\n\n输出范围优先。完整交付包括中文专业版、英文 MJ 整图与逐段英文独立资产，各段独立携带主体、起止状态、介质、视角、画幅和风格。MJ 最终参数不含任何模型版本或 Niji 选择器。精确色码留在制作记录。Image 2 固定角色与格数。Nano Banana Pro 指明可修改区、冻结区、边界与验收差异。仅需要局部修订时不重发整案。","quality":"## 8. 完整交付清单，按请求取用\n1. 简明设计分析、锁定项与推导项（标明工作模式、版式/脚本选型、假设/冲突及取舍）。\n2. 动态关键帧表（模式 1 为单技能生命周期表；模式 2 为多招式动作节拍与招式名去重表；模式 3 为 0s–指定末秒 分秒运镜与防穿帮锚点表）。静态参考不证明真实运动。\n3. 主题视觉 DNA / 动作发力 DNA 与分层逻辑（核心/主体/运动/辅助/点缀，或角色与特效权重分配）。\n4. 画幅与版式选择（含超长板拆页/无字底图建议，或高密度技能母版先行建议）。\n5. 用户选择的完整提示词（每套独立复制可用；MJ 绝不指定模型版本）。\n6. 设计自检表：通过/待修/不适用/未验证，严格区分提示词逻辑检查与实际生成质量验收。\n\n## 9. 质量门 / 16项（兼容全模式）\n角色道具机制锁定；准备与生成；发射或作用来源；运动极性；终止/衰减；主体轮廓；核心主体外围分层；渲染材质；主题形变融合；去文字辨识；高潮及扩散；无非预期主体污染；无无意义重复噪点；动作因果与一致性；适合轨迹的画幅；主体完整及独立资产可辨。特殊技能不适用项明确注明，不强行补齐。提示词自检通过不等于图片验收，静态验收也不等于视频或游戏引擎验证。\n- 【V6.1.1–V7.0 实图与视频高频缺陷速查】：\n  - 纯 VFX 模式：主格白箭头/底栏箭头反转、断流源头不灭、开放光流灯管化、发光技退化为哑光漫画或廉价页游/亡灵绿手、负空间变黑块贴片、水墨汉字/涂鸦长脸。\n  - 动作技能组模式（模板 E/F/G）：行内缺乏统一地平线导致跳跃失重、特效过重遮挡关节发力、多格招式名重复或偏旁错字（尤其模板 G3 超长板）。\n  - I2V 动态模式：武器中途换手或几何变形（剑变锤）、凭空多出副武器、复杂背景分散算力导致人物崩坏、缺少 Hitstop 停顿或滞空残留。\n\n## 10. 验收与迭代\n用户上传生成图或 AI 视频后，按任务分别评估：MJ 优先美术/轮廓/主题/方向；GPT 优先机制/角色/阶段/版式/文字；I2V 视频优先动作节拍、武器持握刚性与镜头流畅度。**必须保持审美诚实，绝不因排版与文字达标而掩盖图形平庸、廉价网游感或武器穿帮**。定位失败项→只改相应模块（窄格挤压则切换单图母版先行，超长板糊字则拆页或去字）→保持其余锁定→再次验证。\n\n区分设计检查、实图、实视频，分开记录证据与待修项。没有素材就标未验证。对动作检查统一角色、姿势区分、重心转移、接触与道具间距；对动态检查时间覆盖、道具一致和镜头方向。静态图通过不代表实时引擎通过。"};
+'use strict';
+const copy=x=>JSON.parse(JSON.stringify(x)), same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const {initial:I,presets:P}=D, modes=P.workMode,outs=P.output;
+const permitted=(m,o)=>m===2?o===outs[4]:outs.slice(0,4).includes(o);
+const fresh=(m=0)=>({...copy(I),workMode:modes[m],output:m===2?outs[4]:outs[0]});
+const blank=()=>({version:D.version,active:0,slots:[0,1,2].map(m=>({v:fresh(m),rev:1,media:{image:copy(I.qa),video:copy(I.qa)},original:null,notices:[]}))});
+
+const fields={action:'bodyArchetype actionMoves actionBeats actionPick gesture character'.split(' '),fx:'type medium origin finish fxShare shape motion palette theme color materials effects effectPick onlyAt'.split(' ')};
+const held=(v,k)=>v.lockAction&&fields.action.includes(k)||v.lockFX&&(fields.fx.includes(k)||k==="weights"||Object.hasOwn(D.controls,k));
+function change(slot,key,x){
+ const v=slot.v, k=key.split('.')[0], sub=key.split('.')[1], owner=sub?v[k]:v, name=sub||k;
+ if(held(v,sub||key)||same(owner[name],x))return false;
+ if(k==='output'&&!permitted(modes.indexOf(v.workMode),x))return false;
+ owner[name]=x;
+ if(['lockFX','lockAction','dismissA','dismissF'].includes(k))return true;
+ if(['type','theme','motion','gesture','actionMoves','actionBeats','bodyArchetype'].includes(k)){v.dismissA=false;v.dismissF=false}
+ const affected=({color:[5,6,7,8,9,10,11,12],palette:[5,6,7,8,9,10,11,12],ratio:[0,2,5,10,13,14,15],labels:[9,12,14,15],background:[5,6,7,9,11,14,15]})[k];
+ for(const a of [v.qa,...Object.values(slot.media)])a.forEach((_,i)=>{if(!affected||affected.includes(i))a[i]='未检查'});
+ slot.rev++;return true;
+}
+function restore(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('配置应为 JSON 对象');
+ const next=blank(), multi=Array.isArray(raw.slots), legacy=raw.config??raw;
+ if(multi&&(raw.slots.length!==3||![0,1,2].includes(raw.active)))throw Error('工作区结构不完整');
+ const active=multi?raw.active:Math.max(0,modes.indexOf(legacy?.workMode));
+ next.active=active;
+ for(const m of multi?[0,1,2]:[active]){
+  const src=multi?raw.slots[m]:{}, x=multi?src?.v:legacy,slot=next.slots[m], v=slot.v, notes=[];
+  if(!x||typeof x!=='object'||!Object.keys(I).some(k=>Object.hasOwn(x,k)&&k!=='qa'))throw Error('无法识别配置，已保留原工作区');
+  const warn=k=>notes.push('请复核 '+k+'，原值已保留在导出存档');
+  for(const k of Object.keys(x)){
+   const a=x[k];
+   if(!Object.hasOwn(I,k)){warn(k);continue}
+   if(k==='qa')continue;
+   if(k==='workMode'){if(a!==v.workMode)warn(k);continue}
+   if(k==='output'&&!permitted(m,a)){warn(k);continue}
+   if(['custom','weights'].includes(k)){
+    if(!a||typeof a!=='object'||Array.isArray(a)){warn(k);continue}
+    for(const [b,y] of Object.entries(a)){
+     if(k==='custom'&&Object.hasOwn(P,b)&&typeof y==='string')v.custom[b]=y;
+     else if(k==='weights'&&Object.hasOwn(I.weights,b)&&Number.isFinite(y)&&y>=0&&y<=100)v.weights[b]=y;
+     else warn(k+'.'+b)
+    } continue;
+   }
+   if(Array.isArray(I[k])){
+    if(!Array.isArray(a)){warn(k);continue}
+    v[k]=[...new Set(a.filter(b=>P[k].includes(b)))];if(v[k].length!==a.length)warn(k);continue;
+   }
+   if(typeof a!==typeof I[k]||P[k]&&!P[k].includes(a)||k==='palette'&&a!=='自定义配色'&&!Object.hasOwn(D.palettes,a)){warn(k);continue}
+   if(typeof a==='number'&&(!Number.isFinite(a)||a<(k==='seconds'?0.5:0)||a>({stylize:1000,seconds:600}[k]||100))){warn(k);continue}
+   v[k]=a;
+  }
+  const validQA=a=>Array.isArray(a)&&a.length===16&&a.every(y=>['未检查','通过','待修正','不适用'].includes(y));
+  if(multi&&raw.version===D.version&&!notes.length&&validQA(x.qa)&&validQA(src.media?.image)&&validQA(src.media?.video)&&src.basis===basis(v)){
+   v.qa=copy(x.qa);slot.media={image:copy(src.media.image),video:copy(src.media.video)};
+   slot.rev=Number.isSafeInteger(src.rev)&&src.rev>0?src.rev:1;
+  }else if(multi||Array.isArray(x.qa)&&x.qa.some(y=>y!=='未检查'))notes.push('旧版或内容已变，验收需重新检查');
+  slot.original=notes.length||!multi?copy(multi?x:raw):src.original??null;
+  if(multi&&notes.length&&src.original)slot.original={previous:src.original,received:copy(x)};
+  slot.notices=[...new Set([...notes,...(Array.isArray(src.notices)?src.notices.filter(x=>typeof x==='string'):[])])];
+ }
+ if(multi&&(raw.version!==D.version||Object.keys(raw).some(k=>!['version','slots','active','sourceArchive'].includes(k))))next.sourceArchive=copy(raw);
+ else if(raw.sourceArchive)next.sourceArchive=copy(raw.sourceArchive);
+ return next;
+}
+function basis(v){return JSON.stringify({...v,qa:null,lockFX:null,lockAction:null,dismissA:null,dismissF:null})}
+function pack(st){const b=copy(st);for(const s of b.slots)s.basis=basis(s.v);return b}
+function recover(storage){
+ let tried=[];
+ for(const k of ['vfx80','vfx80-prev','vfx70','vfx61pro']){
+  try{const t=storage.getItem(k);if(t)return [restore(JSON.parse(t)),[...tried,'已读取 '+k].join(' · ')]}
+  catch(e){tried.push(k+' 不可读')}
+ }
+ throw Error(tried.join(' · ')||'暂无本地存档，请先保存或导入 JSON');
+}
+
+const presets={
+ frost:{name:'青金糖霜弹',type:P.type[2],theme:'糖果奶油',motion:'抛物线',medium:'魔法球',shape:'不规则能量团',palette:'东方青金',mood:['可爱'],style:'赛璐璐二维特效',materials:['图形化平涂'],effects:['烟团'],format:'连续动作特效分镜图',background:'浅灰 #D9D9D9'},
+ letter:{name:'锦鲤邮差',workMode:modes[1],part:'纯动作',steps:'举起单封信 → 信件离手 → 收势',gesture:'另一手始终扶带，信封离手后逐格向右拉开与手的距离',labels:'完全无文字',background:'纯白 #FFFFFF'},
+ ring:{name:'五线谱回旋',workMode:modes[1],type:P.type[10],shape:'环形能量',theme:'音波共鸣',origin:'腰际',motion:'环绕旋转',steps:'待机 → 第一段谱线 → 腰际合环 → 环线淡出',color:'蓝紫',palette:'极夜莓紫'},
+ example:D.example,actionExample:D.actionExample,i2vExample:D.i2vExample
+};
+const get=(v,k)=>v[k]==='自定义'?v.custom[k]?.trim()||'按原案推导':v[k];
+const split=(s,sep=/[|｜、,，\n]/)=>s.split(sep).map(t=>t.trim()).filter(Boolean);
+const kinds=[
+ ['媒介前缘的一点','窄核伸展，前亮后疏','源点停供，尾端沿原方向淡去','侧身压低再展臂，发出后肩线回落','前缘拉出逐段消隐的细尾'],
+ ['开口处悬浮光核','向心压缩后前涌，边缘敞开分流','源头先暗，留一段断口，余流前移解体','错步维持源点，峰值时衣摆后扬，停供后回正','开口两边不同步撕开，断流后露出背景'],
+ ['托举点上方','松手处留缝，飞行弧顶紧凑，落点先压扁再外翻','外围先碎，中心随之归零','重心后移托起，躯干带动前伸，松指后手臂顺势下落','离手处仅留一弯短弧，空隙始终可见'],
+ ['地面中心','从一点压向地面，沿地表分层推开','外圈先薄，中心最后淡去','先收拢手势，再下沉展开，缓慢恢复直立','不等宽的同心波前依次翻起'],
+ ['动作末端','贴随姿势极值形成宽窄变化的弧面','尾部先断，弧尖随后消隐','肩胯错相，动作极值停一拍，衣褶延后回落','弧面只沿末端经过处短暂显现'],
+ ['指定显形位置','先出负形，再由边缘凝成完整轮廓','轮廓松解，回到召唤前状态','目光先到显形处，手势由合至开','轮廓转角错峰亮起，内部最后填合'],
+ ['护持面中心','光膜先拱起，再沿弧面闭合','边缘回卷至原点','前臂交叠收紧再撑开，双脚稳定','折光沿曲面滑动，保留内部透明'],
+ ['被作用者周围','渐亮的细片缓慢聚拢并被吸收','柔光在接收处熄灭','掌心缓慢上托，呼气时落肩','薄片从外向内融化，末端无冲击'],
+ ['已锁定区域边缘','先确定锚点，再由松到紧闭合','逐处松脱并淡出','指尖编排高低差，合掌后保持，再松开','细线按前后层收束，保留关节空隙'],
+ ['角色起始轮廓','主体整体换位，残留只在后方','到位先停，旧位置残留逐一消失','先压缩剪影，再伸展换位，落地屈膝缓冲','起点留下稀薄断影，终点轮廓清楚'],
+ ['区域边界','沿边界展开，保持稳定的循环节拍','循环停止，边线变薄消失','手势划出边界，重心保持在支撑面内','沿边缘传一圈疏密相间的波纹'],
+ ['指向端','方向渐变，拐点前后保留切线连续','抵达后尾部依次消隐','视线先跟随目标，手势稍后收回','曲线只记载已经经过的路线'],
+ ['原案指定源点','按原案逐段交代状态变化','按原案终止或驻留','重心先移，末端跟随，姿势落稳','仅在状态改变处留下短暂轮廓']
+];
+const dna=['轮廓切分随强弱改变','核心错行，外缘缺帧，色道分离后逐块熄灭，不用字符','焰根卷曲，焰尖分叉上扬','水膜拉伸成薄弧，收边聚珠','厚冰压出层叠断面，冰棘不对称生长','主枝折转后才出现短暂细分支','风压挤出负形，薄风带翻面','错层厚片先挤合再错落分离','叶脉向外分叉，边缘由卷到展','透光薄面交叠，边缘先于中心亮起','外轮廓内蚀，暗核吞入亮边','空间折痕挤窄再展开，旧边只留半拍','相邻轮廓异步延迟，最后归为一层','疏星沿弧线聚成亮带，末端散开','薄膜在转折处出现反向折射','糖霜卷边压紧，离手处拉细断开，落点压扁并翻出厚奶油边','分段咬合后依次错开，露出暗缝','音波疏密随拍点改变，线束在峰值交叠','浓墨压边，飞白随动势拉开，水痕向内干涸','白边随主体拉伸，色块错版回弹，不添表情','明暗切面错转，边缘分离出小块虹彩','半透明边缘漂移，中心由实转虚','纸脊成扇，折角逐次翻开','釉面亮纹沿受力方向游走','帘状色带前后折叠，薄边追光','窗格分光沿轮廓错次点亮'];
+const scripts=[
+ ['压低轮廓','滚动转移','起身加速','腾空至最高点','下落接地','短停后沉稳收势'],
+ ['半身特写待机','视线移向指尖','由近向远拉开','全身构图落定','线条外展','稳定留幅'],
+ ['下沉蓄势','躯干展开','垂直动作极值','低机位保持','轮廓回正','残留静置'],
+ ['正面静立','双臂回环','旋身引导','回正并定向释放','舒展打开','落回稳定姿势'],
+ ['中景轻抛','推近脚踝','拉回侧面跟拍','腾空至顶点','前景短暂掠过','落地收势']
+];
+function intent(v){
+ const m=modes.indexOf(v.workMode),text=[v.name,v.logic,v.steps,v.gesture,v.extra].join(' ');
+ let p=v.part;
+ if(p===P.part[0])p=/纯动作|(?:关闭|不要|不加|无|不带)特效/.test(text)?'纯动作':/无角色|纯特效|不要人物/.test(text)||v.character===P.character[4]?'纯特效':P.part[[4,2,3][m]];
+ return {m,text,p,act:p!=='纯特效',fx:p!=='纯动作'};
+}
+function plan(v){
+ if(v.part==='动作＋单阶段点缀'){
+  const q=plan({...v,part:'纯动作'});
+  q.p=v.part;q.local=true;q.fx=true;
+  q.effect=q.seq.includes(v.onlyAt)?v.effectPick:'';
+  if(!q.effect)q.meta.push('请在双向推荐选定阶段和点缀，当前按纯动作编译');
+  q.share=q.effect?'局部':0;
+  return q;
+ }
+ const {m,text,p,act,fx}=intent(v),i=P.type.indexOf(v.type),k=kinds[i],meta=[],theme=get(v,'theme');
+ const moves=act?split(v.actionMoves):[],vertical=/垂直|升空|向上/.test(get(v,'motion')+text);
+ const explicit=split(v.steps||(/→/.test(v.logic)?v.logic.split(/[。；]/)[0]:''),/→|->|[|｜\n]/);
+ let seq=explicit.length?explicit:m===1&&moves.length?moves:!fx?['预备','重心转移','动作极值','缓冲','收势']:i===12?['初态','状态变化','终态']:D.lifecycles[v.type].slice();
+ if(!explicit.length&&/瞬发|无蓄力/.test(text))seq=seq.filter(s=>!/蓄力|蓄势|极限压缩/.test(s));
+ const single=m===0&&/单体特效资产图|技能高潮主视觉/.test(get(v,'format'));
+ if(single&&!explicit.length)seq=[get(v,'format')];
+ const ratio=v.ratio!=='自动推荐'?get(v,'ratio'):v.framing|| (m===2?(vertical?'9:16':'16:9'):m===1?(seq.length>3?'3:4':'16:9'):!fx?'16:9':vertical||[2,5,8].includes(i)?'3:4':[3,6,7,10].includes(i)?'1:1':seq.length>7?'21:9':'16:9');
+ const board=m===2?'连续镜头':m===1?v.actionTemplate==='自动推荐'?(moves.length>5?'G1 · 拆页全案':/连招/.test(text)?'F · 上排节拍＋下排高潮':'E · 按招分行，统一地线'):v.actionTemplate:v.board==='自动排版'?(!fx?'E · 按招分行，统一地线':single?'单图高潮':i===2?'A · 轨迹分区':i===8?'D · 黑框机制':i===4&&act?'C · 角色连招':'B · 连续时间轴'):get(v,'board');
+ const ring=/腰际|五线谱|音环/.test(text+v.origin)||theme==='音波共鸣',mail=/信封|邮差|信件/.test(text);
+ const action=ring?'提踵旋身，腰线带动方向变化，末拍正面展臂':mail?'手与信封先贴合，松手后骨盆向前移，末格信封远离指尖':k[3];
+ const alt=ring?'原地指挥，胸前抬指再下拍，双脚不换位':'身体保持原位，视线先行，手部动作后于肩线半拍';
+ const fxIdea=mail?'指尖与信封间仅一掌宽的水弧，中间留白，两端收尖':/旋|回环/.test(text)?'在转身外缘依次拉出一粗一细两段短弧':k[4];
+ const ideas=[action,alt,fxIdea,/踏|落地/.test(text)?'接触点只铺开一层贴地的薄波纹':'沿动作极值外侧留一道短暂断开的高光'];
+ let motif=dna[P.theme.indexOf(theme)]||theme+'的典型结构随阶段形变';
+ if(theme==='糖果奶油'&&i!==2)motif='糖霜卷边由疏到密，厚奶油边缘回弹';
+ if(!fx)motif='减去所有光效，用姿态负形与疏密节奏交代速度';
+ const candidates=['先读清起点和终点，以留白分开相邻状态',fx?'大面压住细节，以一处不对称切口改变剪影':'先缩后展，躯干与手臂之间留出清楚的负形',motif];
+ const strategy=v.artPath===P.artPath[0]?(v.mode==='严格复刻'?0:fx&&theme!=='自动推导'?2:v.flair>55?1:0):P.artPath.indexOf(v.artPath)-1;
+ const route=v.manualArt||candidates[strategy];
+ const origin=v.origin||(v.medium==='自动推导'||v.medium==='无固定媒介'?k[0]:get(v,'medium')+' · '+k[0]);
+ const finish=v.finish||k[2];
+ const requested=P.i2vScript.indexOf(v.i2vScript)-1;
+ const ix=!act||!fx||v.steps.trim()?-1:requested;
+ if(m===2&&requested>=0&&ix<0)meta.push('自定义阶段或单侧模式只保留本页阶段，跳过可能引入另一侧内容的镜头模板');
+ if(!act&&/角色|手掌|手心/.test(v.origin))meta.push('纯特效与手填原点可能冲突，人物不入镜');
+ if(!fx&&/发光|光效|残影|烟尘|爆炸/.test(v.extra+v.logic))meta.push('手填内容含光效相关描述，纯动作优先，请复核');
+ if(v.mode==='严格复刻'&&!v.logic&&!explicit.length)meta.push('严格复刻需要参考。当前阶段仅供核对，不代表原案');
+ if(v.palette!=='自定义配色'&&v.color&&fx)meta.push('手填色彩优先于色卡建议');
+ if(v.actionPick&&v.gesture&&act)meta.push('手填动作与已采纳建议并存，手填优先');
+ const timing=(s=ix)=>{
+   const beats=s<0?seq:scripts[s], n=beats.length;
+   const knots=[[0,1,1.5,2.5,3.5,4,5],[0,1,1.5,2,2.5,4,5],[0,1,1.5,3,3.5,4,5],[0,1,1.5,2.5,3,3.5,5],[0,.5,1.5,2.5,3,3.5,5]];
+   const t=j=>+(v.seconds*(s<0?j/n:knots[s][j]/5)).toFixed(6);
+   return beats.map((b,j)=>({from:t(j),to:t(j+1),beat:b}));
+ };
+ const unique=new Set(moves);
+ if(v.mode==='严格复刻'&&v.artPath==='自动比较')meta.push('只按原案编排，创意建议可忽略');
+ if(moves.length>unique.size)meta.push('招式重名，保留原名并按序号区分');
+ if(/G3/.test(board)||seq.length>9)meta.push('建议按转折拆页，页间保持尺度与方向');
+ if(v.part!==P.part[0]&&((fx&&/纯动作|不要特效|关闭特效/.test(text))||(act&&/纯特效|不要人物/.test(text))))meta.push('参与模式与文字冲突，请核对手选模式');
+ if(fx&&v.onlyAt&&v.effectPick&&!seq.includes(v.onlyAt))meta.push('指定效果的阶段已改变，暂不套用');
+ if(v.logic&&!explicit.length&&!v.steps)meta.push('阶段为建议，手填机制优先。可在阶段栏指定顺序');
+ if(m===2&&v.seconds!==5&&/秒|\ds/.test(text+v.i2vCamera))meta.push('手填时刻与时长需核对，保留原始备注');
+ const reason=strategy===2?'用主题自身的结构表现运动':strategy===1?'以轮廓差异突出峰值':'先保证前后状态可辨';
+ return {m,act,fx,p,i,seq,ratio,board,origin,finish,ideas,route,candidates,strategy,reason,meta,timing,ix,motif,moves,
+  share:!fx?0:!act?100:v.fxShare||({'动作为主':20,'动作与特效平衡':50,'特效为主':80}[p]),
+  sourceAction:v.gesture||v.actionPick||'',flow:k[1],effect:fx&&v.effectPick&&(!v.onlyAt||seq.includes(v.onlyAt))?v.effectPick:''};
+}
+
+const vocabulary={};
+function terms(key,s){s.split('|').forEach((x,i)=>{vocabulary[P[key][i]]=x})}
+terms('type','linear projectile|sustained stream|lobbed burst|radial bloom|melee arc|summoning|shield|healing|binding|dash|persistent zone|homing trail|custom ability');
+terms('theme','inferred from the brief|digital glitch|fire|water|frost|lightning|wind|stone|botanical|sacred light|shadow|space fold|time shift|celestial|psychic mirage|candy cream|mechanical|sound wave|ink wash|sticker graffiti|glass crystal|ghostly|origami|crackle glaze|aurora|stained glass');
+terms('medium','unspecified|spellbook|bare hands|staff|magic orb|blade|bow|sci-fi prop|device|summon|ground sigil|body|ambient space');
+terms('motion','inferred|horizontal|vertical|parabolic|inward|radial|spiralling|orbiting|serpentine|homing|fan spread|wave motion|teleport|scattering|stationary');
+terms('shape','inferred|sphere|open non-solid stream envelope|ring|curved slash|fan|helix|cone|radial bloom|crescent|crystals|fluid ribbons|irregular energy mass|organic silhouette|geometric|pixel structure');
+terms('style','stylized hand-painted 2D game art|anime combat art|2D cel shading|polished 2.5D|xianxia fantasy|expressive Chinese ink|American cartoon|graffiti sticker art|pixel art|storybook fantasy|digital sci-fi|semi-realistic|cinematic realism');
+terms('character','same grayscale figure, color reserved for effects|gray mannequin|consistent full-color character|chibi gray mannequin|effects only');
+terms('materials','emissive|translucent liquid|whipped cream|white-hot center|glass refraction|faceted crystal|liquid|plasma|mist|flat graphic fills|soft gradient|sharp light rim|local bloom|hologram|metallic|ink bleed');
+terms('effects','energy core|converging threads|charge pulse|release flash|cream wake|trail|impact ripple|expanding ring|side jets|scanline tearing|pixel breakup|channel shift|data gaps|stepped edges|data stretch|arcs|crystal shards|smoke puffs|star glints|splashes|distortion|time echoes|runes|ground circle|embers|faint afterimage|turning facets|arc glint|broken negative space|prismatic bands');
+terms('mood','dreamlike|cute|mysterious|dangerous|fierce|sacred|soothing|eerie|epic|airy|cold|ornate|dark|lively|oppressive|fast|unstable|ordered|ethereal|elegant');
+terms('labels','Chinese captions|English captions|bilingual captions|numbers only|no lettering');
+terms('background','charcoal|black|neutral gray|light gray|pure white|deep slate');
+terms('format','adaptive board|full lifecycle sheet|sequential poses|trajectory breakdown|lob and impact breakdown|single asset|hero key art|isolated assets|mechanism diagram');
+Object.assign(vocabulary,{准备:'anticipation',初生:'emergence',蓄力:'compress inward',发射:'release',飞行:'in flight',作用:'contact',消散:'fade',生成:'formation',抛出:'clear gap after release',命中:'contact',爆发:'expansion',收势:'settle',预备:'anticipation',重心转移:'weight shift',动作极值:'extreme pose',缓冲:'follow through',准备施法:'anticipation',能量初生:'first spark',数据向心塌陷:'inward collapse',向心塌陷:'inward collapse',极限压缩:'maximum compression',粒子发射:'forward emission',过载扩散:'overload fan',断流衰减:'source goes dark, detached fading wake',完全结束:'clear empty origin',举起单封信:'raise one letter',信件离手:'one letter clearly released',待机:'idle',第一段谱线:'first staff lines',腰际合环:'ring closes at waist',环线淡出:'lines fade'});
+Object.assign(vocabulary,{区域预示:'area anticipation',能量聚集:'inward gathering',范围生成:'area formation',衰减:'decay',起势:'opening pose',蓄势:'gather momentum',挥击:'sweeping gesture',残影消散:'afterimage fades',召唤预兆:'summoning sign',凝聚:'condense',成形:'take shape',解除:'dissolve',能量生成:'energy forms',护盾展开:'shield unfolds',持续防御:'sustained shield',传递:'transfer',吸收:'absorption',结束:'end state',锁定:'acquire focus',束缚:'binding',持续:'sustain',加速:'acceleration',高速位移:'rapid displacement',停止:'stop',领域展开:'zone unfolds',稳定循环:'stable loop',消退:'fade out',追踪:'tracking',初态:'initial state',状态变化:'transformation',终态:'final state',青金糖霜弹:'Teal and Gold Frosting Burst',锦鲤邮差:'Koi Courier',五线谱回旋:'Musical Orbit',腰际:'waist level',蓝紫:'blue violet',故障代码粒子炮:'Glitch Stream',裂铠执行系:'Rime Breaker',涟信急送·邮潮终投:'Tidal Delivery'});
+terms('actionBeats','low start|short anticipation|contract before extension|throw then follow|turn with momentum|reversal|readable path|clean arc|brief hold|heavy landing|sharp stop|suspended residue|restrained accents');
+Object.assign(vocabulary,{[presets.letter.gesture]:'one hand stays on the strap, the letter travels farther right each pose',[D.example.color]:'warm white, pink, cream, mint and lilac',[D.example.extra]:'deform the flow itself, no readable code, no solid tube, inward charge, rightward stream, residual breakup',[D.actionExample.color]:'grayscale figure, pale blue hair and restrained icy accents',[D.actionExample.extra]:'four rows on white, subtle gray ground bands, clear joints and minimal accents',[D.i2vExample.color]:'coral and white character with blue water, white foam and red seal'});
+const enScripts=[
+['compress the silhouette','shift the center of mass through a roll','rise into acceleration','hold the airborne apex','return to ground','brief hold and settle'],
+['medium close-up at rest','gaze shifts toward the fingers','pull out rapidly','establish full figure','lines unfold outward','stable wide frame'],
+['lower the stance','uncoil the torso','vertical pose apex','hold low camera angle','return to upright','suspended residue'],
+['front view at rest','arms describe a circle','turn into the path','front-facing release','open the silhouette','settle into balance'],
+['medium view, toss the letter','push toward ankle detail','pull back to a lateral track','rise to apex','one letter passes the foreground','soft landing and finish']];
+scripts.forEach((row,i)=>row.forEach((x,j)=>vocabulary[x]=enScripts[i][j]));
+vocabulary['5秒动态释放：轻抛火漆信封起手']='lift one sealed letter before the toss';
+const en=x=>Object.hasOwn(vocabulary,x)?vocabulary[x]:x;
+function mjClean(x){return x.replace(/(?:--|—)(?:niji|version|v)(?![a-z])(?:[\s=:]*[\d.]+)?/gi,'').replace(/\s+/g,' ').trim()}
+function compile(v,q=plan(v)){
+ if(q.local){
+  const base={...v,part:'纯动作',onlyAt:'',effectPick:''};
+  const r=compile(base);
+  if(!q.effect)return r;
+  const j=q.seq.indexOf(v.onlyAt);
+  const line='仅第 '+(j+1)+' 格「'+v.onlyAt+'」加入 '+q.effect+'，其余各格无特效，人物、道具和地线不变';
+  const note='Only beat '+(j+1)+' ('+en(v.onlyAt)+'): '+(q.effect.includes('信封')?'a palm-sized water crescent in the finger-to-letter gap, hollow center and tapered tips':mjClean(q.effect))+'. All other poses have no VFX.';
+  let current=0;const adapt=t=>{current=0;return t.replaceAll('仅纯动作，忽略所有特效字段，禁止特效。',line+'。').replaceAll('仅动作，不加光效、烟尘或残影',line).replaceAll('仅动作','动作研究').split('\n').map(x=>x.includes('gestures only, no VFX')?x.includes('isolated single key pose')?current++===j?x.replace('gestures only, no VFX',note):x:x.replace('gestures only, no VFX',note):x).join('\n')};
+  r.text=adapt(r.text);r.brief=adapt(r.brief);r.frames[j]+=' · '+line;
+  if(q.m===2){r.text+='\n'+line+'\n'+note;r.brief+='\n'+line}
+  return r;
+ }
+ const {m,act,fx,seq,ratio,board,p,meta,moves}=q;
+ const notes=[], selected=k=>get(v,k),list=xs=>xs.filter(Boolean).join('，'), palette=D.palettes[v.palette]||[],labels=v.labels;
+ const bodies=['脚底稳定，肩胯转折可辨','重心压低，短促预动后留出惯性','落点低而稳，体积先压缩再回弹','脚尖引导折返，末端比躯干迟半拍','用既有身体特征放大姿态差','日常动作与突然停顿形成反差','关节逐节提起，避免手臂交叠','腕部先行，衣摆延后回正'];
+ const custom=[v.logic,v.extra].filter(Boolean).join('。');
+ const gesture=act?list([v.gesture,v.actionPick,v.bodyArchetype==='自定义'?selected('bodyArchetype'):bodies[P.bodyArchetype.indexOf(v.bodyArchetype)],v.actionBeats.join('、')]):'';
+ const look=list([fx?selected('style'):selected('style').replace('特效','动作线稿'),selected('background'),labels,v.mood.join('、'),v.mode==='严格复刻'?'保留原造型与明暗关系':v.flair<34?'大块简洁留白':v.flair<68?'主形清晰，次级变化集中在转折':'高潮剪影大幅展开，一主两副错拍，留出内部空隙',q.route]);
+ const theme=selected('theme'), motion=selected('motion');
+ const energy=fx?list([theme!=='自动推导'&&theme,selected('shape')!=='自动推导'&&selected('shape'),motion!=='自动推导'&&motion,q.route!==q.motif&&q.motif,v.color||palette.length&&v.palette,v.materials.join('、'),v.effects.join('、')]):'';
+ const all=fx&&act;
+ const special=fx&&q.effect?('补充点缀'+(v.onlyAt?'仅在「'+v.onlyAt+'」出现，其他格不出现该点缀':'按动作出现')+'，'+q.effect):'';
+ const pose=act?(v.character===P.character[4]?'统一灰阶角色':!fx&&v.character===P.character[0]?'统一灰阶线稿人物':selected('character')):'只画独立效果，无角色、无人体';
+ const format=!fx&&m!==2?'全身姿态研究':m===0&&v.format!=='自动推荐'?selected('format'):m===2?'固定首帧与连续动作':act&&!fx?'全身动作研究':m===1?'连续招式设定':'技能特效设定';
+ const core=list([v.name,format,pose,gesture,fx&&v.type,energy])+ '。';
+ const constraints=list([act&&'人物比例、服饰、道具轮廓、左右侧与支撑面连续',!fx&&'仅动作，不加光效、烟尘或残影',all&&'特效视觉占比约 '+q.share+'%，不遮挡关键关节',v.lockAction&&act&&'冻结动作',v.lockFX&&fx&&'冻结特效',v.mode==='严格复刻'&&'不得改变原案'])+'。';
+ const safeDefault=!v.steps&&!v.logic&&v.mode!=='严格复刻', transition=fx&&safeDefault?q.flow:'';
+ function cue(x,j,n){
+  if(n===1)return '在单幅中突出主形，留足轮廓空间';
+  if(!fx)return j===0?'重心准备，轮廓收紧':j===n-1?'骨盆落稳，手与道具位置清楚':/离手/.test(x)?'指尖与道具之间留出可见空隙':'支撑与视线连续，姿势区别于前后格';
+  if(!j)return '起点 '+q.origin+'，先交代位置与初态';
+  if(j===n-1)return v.finish||(!safeDefault?'按指定末态保留或结束':q.finish);
+  if(/离手|抛出|释放|发射/.test(x))return /喷射/.test(v.type)?'原点稳定，能量向前延展，两侧开放':'清晰交代原点与离开原点的间隙';
+  if(/蓄|聚|压缩|塌陷/.test(x))return '边缘向核心收紧，尚未向外扩张';
+  if(/终止|断流|衰减|消退/.test(x))return '源头先停，残余按原方向减弱';
+  if(/命中|接触/.test(x))return '接触处先压缩，保留接触前的方向';
+  if(/飞行|追踪/.test(x))return '前缘与尾迹分明，离原点更远';
+  if(/爆发|扩散|展开/.test(x))return '峰值扩大，核心、主体与外围疏密分层';
+  return safeDefault?q.flow:'严格保持原案时序与方向';
+ }
+ const time=q.timing(),engTimes=a=>a.map(x=>x.from+'–'+x.to+'s  '+en(x.beat)).join('\n'),timeLines=a=>a.map((x,i)=>x.from+'–'+x.to+'s  '+x.beat+' · '+(i===a.length-1?'保持最终状态':i===0?'确立起始姿态':'承接上段惯性与视线'));
+ const frames=m===2?timeLines(time):seq.map((x,i)=>(i+1)+' / '+x+' · '+cue(x,i,seq.length)+(special&&v.onlyAt===x?' · '+q.effect:''));
+ const view=selected('motion')==='水平直线'?'固定侧视':fx&&[3,4,8,9].includes(q.i)?'固定 3/4 微俯':'统一侧前方视角';
+ const boardSpec=/G3/.test(board)?'建议拆两页，第一页高潮与招式库，第二页连招与终结':/G2/.test(board)?'顶层高潮，中层独立状态，底层场景化机制':/G1/.test(board)?'顶部大图，中层招式库，底部线稿':/模板F|^F /.test(board)?'上排节拍，下排通栏高潮':/模板E|^E /.test(board)?'每招同尺度横排，脚底齐线，行数随招数':/^A /.test(board)?'主区留给峰值，轨迹栏与主体分离':/^D /.test(board)?'状态分格，底栏独立资产，不越框':'按运动空间分配宽度，关键轮廓不得裁切';
+ const production=[v.logic,v.extra,act&&moves.length?'招式顺序 '+moves.map((x,i)=>i+1+'. '+x).join(' / '):'',special].filter(Boolean).join('\n');
+ const chain=fx?list(['来源 '+q.origin,transition,v.finish||safeDefault&&q.finish]):'';
+ const cleanCN=t=>t.replace(/#[0-9A-Fa-f]{6}\b/g,'').replace(/ +[，。]/g,x=>x.trim());
+ const general=cleanCN([core,look+'。',m!==2?list([ratio,board,boardSpec,view])+'。':'',production,chain,constraints,frames.join('\n')].filter(Boolean).join('\n'));
+ const eng=list([en(v.name),act?(!fx?'same full-body figure, gestures only, no VFX':en(selected('character'))):'isolated VFX, no characters',fx&&en(v.type),fx&&en(theme),fx&&en(selected('medium')),fx&&en(selected('motion')),fx&&en(selected('shape')),fx&&v.materials.map(en).join(', '),fx&&v.effects.map(en).join(', '),fx&&(en(v.color)||palette.join(' ')),en(selected('style')),en(selected('background')),en(labels),v.mood.map(en).join(', '),act&&en(v.gesture),act&&en(v.actionPick),v.manualArt,v.flair>67?'bold asymmetric peak with restrained secondary detail':'readable silhouette and clean spacing',fx&&en(v.origin),all&&'effects take about '+q.share+'% of visual weight',fx&&theme==='数字故障'&&'broken scanlines inside the core, no code or glyphs',fx&&theme==='糖果奶油'&&'rolled frosting edges, tapered cream folds',act&&v.actionBeats.map(en).join(', ')]).replaceAll('，',', ');
+ const ar=/^\d+:\d+$/.test(ratio)?' --ar '+ratio:'';
+ const mj=s=>mjClean(s+ar+' --stylize '+v.stylize+' --chaos '+v.chaos+(v.raw?' --raw':''));
+ const stages=seq.map((s,i)=>v.logic===D.actionExample.logic&&!v.steps?['low advance, four poses','step and pause, five poses','broad sweep, four poses','leap and settle, four poses'][i]||en(s):en(s));
+ const engBoard=v.board==='自定义'&&m===0?board:({'A':'trajectory inset and wide peak','B':'linear timeline','C':'consecutive poses on a shared baseline','D':'boxed stages with separate asset strip','E':'equal scale horizontal rows','F':'upper rhythm strip and full-width finale','G1':'key art, move library, gesture studies','G2':'key art, isolated states, interactions','G3':'two sheets, hero and move library then rhythm and finale'})[(board.match(/G[123]|[A-F]/)||[])[0]]||'single hero image';
+ const engNote=[v.logic===D.example.logic||v.logic===D.actionExample.logic?'':en(v.logic),en(v.extra),v.actionMoves===D.actionExample.actionMoves?'':act&&v.actionMoves,en(special)].filter(Boolean).join(', ');
+
+ const single=seq.map((x,i)=>'### '+(i+1)+' · '+x+'\n'+mj([eng,'isolated single key pose, '+stages[i],en(v.extra),v.onlyAt&&v.onlyAt!==x?'':q.effect,v.finish&&i===seq.length-1?v.finish:'',act?'constant scale and ground line':'preserve origin and direction',i===seq.length-1&&/喷射/.test(v.type)?'dark source with clear empty gap':''].filter(Boolean).join(', '))).join('\n\n');
+ const full=mj([eng,!fx?'pose study':m===0?en(selected('format')):'action moveset',engBoard,stages.join(' > '),engNote,fx&&v.finish,'one consistent view, clear margins, distinct key poses'].filter(Boolean).join(', '));
+ const adapters='\n\n### Image 2 · 建档\n'+(m===1?'按招式分行，姿数随指定节拍':'按 '+seq.length+' 个关键状态核对版面')+'，锁定 '+ratio+'、'+labels+'，保持主体尺度与阅读方向。\n\n### Nano Banana Pro · 有母版时精修\n以确认母版为准，仅修改'+(fx&&v.onlyAt&&q.effect?'「'+v.onlyAt+'」的'+q.effect:'标出的未通过区域')+'。其余轮廓、位置、色彩、文字和画幅冻结。对照原图逐区复核。';
+ const sections=m===2?[]:[['通用专业版',general+adapters],['MJ · 完整设定图',full],['MJ · 分阶段资产',single]];
+ let text='';
+ if(m===2){
+ const scriptInfo=q.ix>=0?P.i2vScript[q.ix+1].split('（')[0]:'按原案编排';
+ if(/[\u4e00-\u9fff]/.test(engTimes(time)+eng+stages[0]))notes.push('动态英文草稿含原文。用完整指令完成自定义词汇翻译。');
+ const extraTime=v.allScripts&&all?scripts.map((a,i)=>'备选 '+(i+1)+'\n'+timeLines(q.timing(i)).join('\n')+'\n'+engTimes(q.timing(i))).join('\n\n'):'';
+ text=['首帧 · '+ratio,cleanCN([core,look,'定格在「'+seq[0]+'」，'+selected('i2vAnchor'),constraints].join('\n')),eng+', opening frame, '+stages[0]+', '+ratio,'\n'+v.seconds+' 秒 · '+scriptInfo,production,chain,v.i2vCamera,frames.join('\n'),'\nTiming · '+v.seconds+'s',engTimes(time),'Keep the same subject, shape and screen direction. Preserve contact and follow-through.',extraTime].filter(Boolean).join('\n');
+ }else{
+ text=sections.filter((_,i)=>v.output===outs[0]||outs[i+1]===v.output).map(([n,t])=>'## '+n+'\n\n'+t).join('\n\n');
+ if(/[\u4e00-\u9fff]/.test(v.output===outs[3]?stages.join('')+eng+en(v.extra)+q.effect:full)&&v.output!==outs[1])notes.push('MJ 草稿保留未翻译原词。用完整指令交给智能体转为全英文。');
+ }
+ const weights=fx?Object.keys(D.controls).map(k=>D.controls[k][0]+v.weights[k]).join(' / '):'';
+ const checks=[
+ act&&'核对每格支撑脚和骨盆前后位移，保持道具数量与左右侧。姿态剪影应在关闭效果后仍读得懂。',
+ fx&&'同一原点追溯生成、传递与终止。蓄力只能向聚集点收紧，发散才向外。视觉包络不画成实体管道。停供与余量分开画，非瞬发不可跳过准备。核心定向、主体成形、外围分流，暗部留空。负形透出底色，杜绝贴片、文字和无关人脸。',
+ fx&&v.materials.includes('图形化平涂')&&'平涂采用明度面和干净边缘，默认辉光偏好让位于平涂。',
+ fx&&/持续喷射/.test(v.type)&&'空媒介 → 微弱种子 → 向心聚集 → 体积更小更亮 → 前涌 → 外围打开 → 暗缝断流 → 清场。只适用原案有对应事件时。',
+ m===2&&'视频保留首帧识别特征与屏幕方向，逐段核对时间起止、身体惯性、道具接触点、景别与末态。镜头运动不能替代角色运动。',
+ '区分原始约束、自动推导和未采纳候选，禁止增加作用机制。只输出用户要求的结果，不输出评审过程，不把未见的成图判作通过。'
+ ].filter(Boolean).join('\n');
+ const brief=['# VFX Studio 8 · 仅编写提示词，不执行生成或上传','仅交付 '+(m===2?'中英首帧和 '+v.seconds+' 秒连续脚本':v.output)+'。设计权限 '+v.mode+'。用户原文与锁定项优先，候选不得新增机制，不复述规则。输出完整可独立复制的段落。',!fx?'仅纯动作，忽略所有特效字段，禁止特效。':'',!act?'画面中不出现角色。':'',m!==2&&v.output!==outs[1]?'MJ 最终正文全英文，保留指定的图内文字，清除版本、占位符和解释语。整图与单阶段视请求分别生成。':'',m===2?'根据指定事件编译连续时间轴，未指定的摄影机模板仅作节奏参考。':'',fx&&palette.length?'制作色卡 '+palette.join(' '):'',weights,production,chain,look,constraints,'## 离线草稿',text,'## 审核依据',docs.core.split('## 从机制')[1].split('\n').slice(1).join('\n'),checks,m!==2&&v.output!==outs[1]&&'MJ 不指定模型版本。每个阶段独立写明起点、瞬时形态、动势、画幅与材质。',v.output===outs[0]&&'通用版用于 GPT / Image 2 建档。为 Nano Banana Pro 加入局部修订区、冻结区和验收差异。',...meta].filter(Boolean).join('\n\n');
+ return {text:m!==2&&v.output!==outs[1]?text.replace(/(?:--|—)(?:niji|version|v)(?![a-z])(?:[\s=:]*[\d.]+)?/gi,''):text,brief,notes,frames};
+}
+
+const $=id=>document.getElementById(id);
+let state=blank(),timer=null,tab=0,point=0,layer=0,past=[],flash;
+const slot=()=>state.slots[state.active],now=()=>slot().v;
+function el(tag,parent,t,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;parent.append(e);return e}
+function btn(box,t,fn,on){let b=el('button',box,t);b.onclick=fn;if(on!==undefined){b.setAttribute('aria-pressed',String(on));if(on)b.className='sel'}return b}
+function select(box,options,value,fn){box.replaceChildren();for(const x of options)box.add(new Option(x,x));box.value=value;box.onchange=()=>fn(box.value)}
+function notify(s){$('toast').textContent=s;clearTimeout(flash);flash=setTimeout(()=>$('toast').textContent='',4200)}
+function savePoint(){past.push(copy(state));if(past.length>16)past.shift();$('undo').disabled=false}
+function edit(k,x,rebuild=true){
+ if(held(now(),k.split('.').pop()))return notify('请先解除对应锁定');
+ if(rebuild)savePoint();
+ if(change(slot(),k,x)){if(k==='part'||k==='steps'||k==='type')point=0;rebuild?render():preview()}
+}
+const openSections=new Map();
+function section(key,title,open=false){
+ const d=el('details',$('fields'));d.open=openSections.get(key)??open;
+ d.ontoggle=()=>{if(d.isConnected)openSections.set(key,d.open)};
+ const sum=el('summary',d);el('b',sum,key);sum.append(title);return el('div',d,undefined,'grid body')
+}
+function form(){
+ $('fields').replaceChildren();let v=now(),p=plan(v),m=p.m;
+ let box=section('01','设计方向',true);
+ function field(k,t,opt=''){
+  const a=k.startsWith('custom.')||k.startsWith('weights.')?k.split('.'):null;
+  const x=a?v[a[0]][a[1]]:v[k], locked=held(v,a?a[1]:k);
+  const w=el('label',box,t,('field '+(opt.includes('full')||opt==='long'||Array.isArray(x)?'full':'')));
+  if(Array.isArray(x)){
+   let wrap=el('div',w,undefined,'wrap');for(let b of P[k])btn(wrap,b,()=>edit(k,x.includes(b)?x.filter(y=>y!==b):[...x,b]),x.includes(b)).disabled=locked;
+   btn(wrap,'清空',()=>edit(k,[])).disabled=locked;return
+  }
+  let z=el(P[k]?'select':opt==='long'?'textarea':'input',w);z.id=k;z.disabled=locked;
+  if(P[k]){
+   select(z,P[k],x,y=>edit(k,y));if(x==='自定义')field('custom.'+k,'自定义 · '+t,'full')
+  }else if(typeof x==='boolean'){
+   z.type='checkbox';z.checked=x;z.style.width='18px';z.onchange=()=>edit(k,z.checked)
+  }else if(typeof x==='number'){
+   const time=k==='seconds';z.type=time?'number':'range';z.min=time?.5:0;z.max=time?600:k==='stylize'?1000:100;z.step=time?.1:1;z.value=x;
+   z.onfocus=savePoint;
+   const update=()=>w.firstChild.textContent=t+'  '+(k==='fxShare'&&!+z.value?'自动':z.value+(time?' 秒':''));
+   z.oninput=()=>{if(z.validity.valid&&z.value!==''){edit(k,+z.value,false);update()}};
+   z.onchange=()=>{z.value=a?v[a[0]][a[1]]:v[k];update()};update()
+  }else{
+   z.value=x;z.placeholder=({steps:'用 → 或换行分隔，不限阶段数',actionMoves:'用 | 分隔，保留原名',onlyAt:'选择阶段后采纳',logic:'例如，蓄力向内，释放向右，源点先暗',name:'输入名称或载入案例',origin:'例如，腰侧或媒介前缘'})[k]||'留空由设计方案推导';
+   z.onfocus=savePoint;z.oninput=()=>edit(k,z.value,false);if(['logic','extra','name','steps','gesture'].includes(k))z.onblur=()=>{if(intent(v).p!==p.p)setTimeout(render,50)}
+  }
+ }
+ field('name','技能名称');field('part','参与方式');
+ if(p.fx&&!p.local){field('type','技能类型');field('theme','主题属性')}
+ if(!m)field('format','设计形式','full');
+ if(m===1)field('actionTemplate','动作版式','full');
+ if(m===2){field('seconds','总时长');field('allScripts','附五套镜头节拍备选');field('i2vScript','镜头模板 · 原版五秒参考','full')}
+ field('logic','动作与技能逻辑','long');field('steps','自定义阶段','full');
+ field('mode','设计权限');field('artPath','创意方向');field('flair','华丽程度','full');
+ if(p.act){box=section('02','角色与动作',m===1);field('character','角色呈现','full');field('bodyArchetype','体型与发力','full');field('gesture','手填动作','long');field('actionMoves','招式名','full');field('actionBeats','动作节拍');field('lockAction','锁定动作字段')}
+ if(p.fx&&!p.local){box=section('03','特效与释放');field('medium','施法媒介');field('origin','释放原点');field('shape','主体轮廓');field('motion','运动轨迹');field('finish','结束状态','full');if(p.act)field('fxShare','特效视觉占比 %','full');field('lockFX','锁定特效字段')}
+ box=section('04','色卡与美术');field('style','美术风格','full');
+ if(p.fx&&!p.local){
+ const palettes=el('div',box,undefined,'full wrap');for(const n of [...Object.keys(D.palettes),'自定义配色']){
+ let b=btn(palettes,n,()=>edit('palette',n),n===v.palette);b.disabled=v.lockFX;
+ if(D.palettes[n]){let sw=el('div',b,undefined,'sw');for(let c of D.palettes[n])el('i',sw).style.background=c}}
+ field('color','补充配色或精确色值','full');field('materials','材质光效');field('effects','特效元素')}
+ field('mood','氛围');field('manualArt','自定义美术方向','full');
+ box=section('05','画幅与交付');field('ratio','画幅比例');field('labels','标注');field('background','背景','full');if(m===0)field('board','版式','full');
+ if(m===2){field('i2vAnchor','角色与道具锚点','full');field('i2vCamera','运镜补充','long')}
+ field('extra','锁定项与补充要求','long');
+ if(p.fx&&!p.local||m!==2){box=section('06','美术权重与参数');if(m!==2){field('stylize','MJ Stylize');field('chaos','MJ Chaos');field('raw','Raw 模式')}
+ if(p.fx&&!p.local){for(const [k,[t]] of Object.entries(D.controls))field('weights.'+k,t);btn(box,'恢复推荐权重',()=>edit('weights',copy(I.weights)))}}
+}
+function suggest(p,v){
+ const box=$('suggest');box.replaceChildren();
+ el('p',box,'选择后才写入本页。锁定、拒绝或撤回都不会改动另一侧。');
+ for(const side of ['A','F']){
+ const a=side==='A',k=a?'actionPick':'effectPick',d='dismiss'+side;
+ if(a&&!p.act)continue;
+ const w=el('div',box,undefined,'suggest');el('h3',w,a?'动作建议 · '+(p.fx?'从特效反推':'姿态备选'):'特效建议 · '+(p.act?'从动作推导':'轮廓备选'));
+ if(held(v,k)){el('p',w,'已锁定，解除后可更换');continue}
+ if(v[k]&&(a||p.fx))el('p',w,'已采纳 · '+v[k]);if(v[d]){if(v[k])btn(w,'移除已采纳建议',()=>edit(k,''));btn(w,'重新推荐',()=>edit(d,false));continue}
+ if(!a&&!p.fx){
+ el('p',w,'纯动作默认关闭。可为一个阶段单独采纳，其他格保持纯动作。');
+ const s=el('select',w);s.id='localAt';s.setAttribute('aria-label','局部点缀阶段');select(s,p.seq,p.seq.includes(v.onlyAt)?v.onlyAt:p.seq.find(x=>/离手|极值/.test(x))||p.seq[0],()=>{});
+ for(const x of p.ideas.slice(2,4))btn(w,'仅本阶段采纳 · '+x,()=>{savePoint();change(slot(),'onlyAt',s.value);change(slot(),'effectPick',x);change(slot(),'part','动作＋单阶段点缀');render()});
+ btn(w,'不再推荐',()=>edit(d,true));continue;
+ }
+ if(!a){
+ el('p',w,'仅在选定阶段加入这项点缀');
+ const s=el('select',w);s.id='onlyAt';s.setAttribute('aria-label','应用阶段');select(s,p.local?p.seq:['完整过程',...p.seq],p.local?(p.seq.includes(v.onlyAt)?v.onlyAt:p.seq[0]):v.onlyAt||'完整过程',x=>edit('onlyAt',x==='完整过程'?'':x));
+ }
+ for(const x of p.ideas.slice(a?0:2,a?2:4))btn(w,(v[k]===x?'✓ 已采纳 · ':'＋ ')+x,()=>{if(p.local&&!a&&!p.seq.includes(v.onlyAt))change(slot(),'onlyAt',p.seq[0]);edit(k,x)},v[k]===x);
+ if(v[k])btn(w,'移除已采纳建议',()=>edit(k,''));
+ btn(w,'不再推荐',()=>edit(d,true))
+ }
+ el('h3',box,'创意比较','gap');p.candidates.forEach((x,i)=>el('div',box,P.artPath[i+1]+' · '+x,'panel'))
+}
+const stages=['设计检查','实图验收','视频验收'];
+function qa(){
+ let w=$('qa');w.replaceChildren();let t=el('div',w,undefined,'tools');
+ stages.forEach((s,i)=>btn(t,s,()=>{layer=i;qa()},i===layer));
+ const s=slot(),a=layer===0?s.v.qa:s.media[layer===1?'image':'video'];
+ const summary='修订 '+s.rev+' · 通过 '+a.filter(y=>y==='通过').length+' / '+a.filter(y=>y!=='不适用').length+' · 待修 '+a.filter(y=>y==='待修正').length;
+ el('p',w,summary+'。人工记录，未实际核验请保留未检查。','gap');
+ D.qa.forEach((x,i)=>{const l=el('label',w,(i+1)+'. '+x,'qa');const b=el('select',l);select(b,['未检查','通过','待修正','不适用'],a[i],y=>{savePoint();a[i]=y;qa()})});
+ const row=el('div',w,undefined,'tools gap'),txt=()=>['# '+(s.v.name||'未命名')+' · '+stages[layer],summary,...D.qa.map((x,i)=>'- ['+a[i]+'] '+x)].join('\n');
+ btn(row,'复制验收',()=>clipboard(txt()));btn(row,'导出验收',()=>dl('VFX8-QA.md',txt()));btn(row,'重置本层',()=>{savePoint();a.fill('未检查');qa()})
+}
+function preview(){
+ const v=now(),q=plan(v),r=compile(v,q);
+ $('notice').textContent=[...slot().notices,...q.meta,...r.notes].join(' · ');
+ $('edition').textContent=['01    EFFECT DESIGN','02    ACTION STUDY','03    MOTION SCRIPT'][q.m]+'   /   R'+slot().rev;
+ $('title').textContent=v.name||(!q.fx?'动作研究':v.type.replace(/型$/,''));
+ $('subtitle').textContent=q.p+'　/　'+q.board+'　/　'+q.ratio;
+ $('ratio').textContent=(q.m===2?v.seconds+' 秒  ·  ':'')+(q.local?'单阶段点缀':'特效 '+q.share+'%');
+ const seq=q.m===2?q.timing().map(s=>s.beat):q.seq;point=Math.max(0,Math.min(seq.length-1,point));
+ $('scene').textContent=q.m===2?'镜头节拍':'阶段设计';
+ $('timeline').replaceChildren();seq.forEach((x,i)=>{let b=btn($('timeline'),x,()=>{point=i;preview()},point===i);let n=document.createElement('i');n.textContent=String(i+1).padStart(2,'0');b.prepend(n)});
+ $('inspect').textContent=r.frames[point];$('method').textContent=q.route;
+ $('result').value=tab===1?r.brief:r.text;
+ $('length').textContent=$('result').value.length+' 字符 · '+(tab===1?'交给智能体深化':'离线草稿，可直接复制');
+ $('tabs').replaceChildren();['提示词','完整指令','双向推荐','验收 16'].forEach((x,i)=>btn($('tabs'),x,()=>{tab=i;preview()},i===tab));
+ $('output').hidden=tab>1;$('suggest').hidden=tab!==2;$('qa').hidden=tab!==3;
+ if(tab===2)suggest(q,v);if(tab===3)qa();
+ select($('scope'),q.m===2?[outs[4]]:outs.slice(0,4),v.output,x=>edit('output',x));if(q.m===2)$('scope').options[0].text='首帧 + '+v.seconds+' 秒脚本';
+}
+function render(){
+ $('undo').disabled=!past.length;$('modes').replaceChildren();
+ ['特效设计','动作技能组','动态脚本'].forEach((x,i)=>btn($('modes'),x,()=>{if(i===state.active)return;stop();state.active=i;point=0;render()},i===state.active));form();preview()
+}
+function dl(n,t){const u=URL.createObjectURL(new Blob([t],{type:n.endsWith('json')?'application/json':'text/markdown;charset=utf-8'}));const a=el('a',document.body);a.href=u;a.download=n;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+async function clipboard(t){try{await navigator.clipboard.writeText(t);notify('已复制')}catch{let z=el('textarea',document.body);z.value=t;z.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok){z.remove();notify('已复制')}else{z.onblur=()=>z.remove();notify('已选中文本，请手动复制')}}}
+$('copy').onclick=()=>clipboard($('result').value);
+$('download').onclick=()=>dl(tab?'VFX8-Brief.md':'VFX8-Prompt.md',$('result').value);
+$('export').onclick=()=>dl('VFX8-Workspace.json',JSON.stringify(pack(state),null,2));
+$('save').onclick=()=>{try{const s=localStorage.getItem('vfx80');if(s){try{restore(JSON.parse(s));localStorage.setItem('vfx80-prev',s)}catch{}}
+ localStorage.setItem('vfx80',JSON.stringify(pack(state)));notify('三页已保存至本浏览器')}catch{notify('本地保存受限，请导出 JSON')}};
+function replace(b){savePoint();state=b;point=0;render()}
+$('load').onclick=()=>{try{let [b,s]=recover(localStorage);replace(b);notify(s)}catch(e){notify(e.message)}};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>8388608)throw Error('存档超出 8 MB');let x=JSON.parse(await f.text());const b=restore(x);if(!x.slots){let y=copy(state);y.active=b.active;y.slots[b.active]=b.slots[b.active];replace(y)}else replace(b);notify('已导入，可撤回')}catch(e){notify('未导入 · '+e.message)}finally{$('file').value=''}};
+$('undo').onclick=()=>{if(past.length){state=past.pop();render()}};
+$('reset').onclick=()=>{savePoint();state.slots[state.active]=blank().slots[state.active];point=0;render()};
+$('cases').add(new Option('载入案例…',''));for(const [k,x] of Object.entries(presets))$('cases').add(new Option(x.name,k));
+$('cases').onchange=()=>{const x=presets[$('cases').value];if(!x)return;savePoint();let b=restore(x);state.active=b.active;state.slots[b.active]=b.slots[b.active];$('cases').value='';point=0;tab=0;render();notify('案例已载入 · 可撤回')};
+$('trails').innerHTML=Array.from({length:31},(_,j)=>'<path d="M135 '+(155+j*2)+' C320 '+(110+j*5)+' 435 '+(190-j*5)+' 551 83 S672 '+(65+j*8)+' 756 '+(5+j*3)+'" stroke="url(#shine)" fill="none" opacity="'+(.24+.36*Math.sin(j*.43)**2)+'" stroke-width="'+(j%7===0?2:.7)+'"/>').join('');
+
+const phaseNames=D.lifecycles['持续喷射型'];function draw(){let s=+$('phase').value,g=$('pg').checked,t=$('pt').checked,m=$('pm').checked;let a='<defs><filter id="blur"><feGaussianBlur stdDeviation="5"/></filter><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#d2c8db"/></marker></defs><rect width="440" height="200" rx="8" fill="#19191f"/><path d="M15 165H425" stroke="#42404a"/><circle cx="40" cy="65" r="10" fill="#aaa9b3"/><path d="M40 77L48 112L26 160M48 112L69 160M43 84L75 99" fill="none" stroke="#aaa9b3" stroke-width="9" stroke-linecap="round"/><path d="M65 90L77 86L89 92L102 87L98 108L85 113L72 106Z" fill="#d3d1da" stroke="#777480"/>';const colors=['#f0a8cd','#f8dfa6','#ade6cb','#d4baed'];if(s>0&&s<6){let r=[0,2,4,7,7,9][s];if(g)a+=`<circle cx="108" cy="100" r="${r*3}" fill="#ffd5ae" opacity=".55" filter="url(#blur)"/>`;a+=`<circle cx="108" cy="100" r="${r}" fill="#fff7dd"/>`}
+if(s>=1&&s<=3){let count=s===1?3:s===2?10:12,R=s===2?65:s===3?25:18;for(let i=0;i<count;i++){let q=i*2.399,x=108+Math.cos(q)*R,y=100+Math.sin(q)*R*.72;const col=colors[i%4];a+=t?`<rect x="${x}" y="${y}" width="${3+i%4}" height="3" fill="${col}"/>`:`<circle cx="${x}" cy="${y}" r="2" fill="${col}"/>`;if(m&&s===2)a+=`<path d="M${x} ${y}L${108+Math.cos(q)*12} ${100+Math.sin(q)*12}" stroke="#d2c8db" marker-end="url(#arrow)" fill="none" opacity=".6"/>`}}
+if(s===4||s===5){let A=s===5?58:22;for(let i=0;i<4;i++){let y=100+(i-1.5)*A*.5,path=`M108 100 Q180 ${y-A*.7} 240 ${y} T420 ${y+A*.15} L400 ${y+A*.3} Q270 ${y+A*.5} 210 ${y+A*.12} T108 100Z`;if(g)a+=`<path d="${path}" fill="${colors[i]}" opacity=".5" filter="url(#blur)"/>`;a+=`<path d="${path}" fill="${colors[i]}" opacity=".86"/>`};a+='<path d="M108 100Q180 94 245 97L423 99L410 102L245 104Q180 105 108 100Z" fill="#fff5df"/>';if(t)for(let i=0;i<(s===5?15:7);i++){let x=145+(i*47)%260,y=100+Math.sin(i*3.2)*A;a+=`<rect x="${x}" y="${y}" width="${8+i%5*7}" height="3" fill="${i%3===0?'#19191f':colors[i%4]}"/>`};if(m)a+='<path d="M170 30H315" stroke="#d2c8db" marker-end="url(#arrow)"/>'}if(s===6)for(let i=0;i<12;i++)a+=`<rect x="${220+i*16}" y="${100+Math.sin(i*3)*22}" width="${Math.max(3,24-i)}" height="3" opacity="${.8-i*.05}" fill="${colors[i%4]}"/>`;if(s===6&&m)a+='<path d="M270 55H355" stroke="#d2c8db" marker-end="url(#arrow)"/>';$('preview').innerHTML=a;$('phaseLabel').textContent=`${s+1}/8 · ${phaseNames[s]}`}
+for(const id of ['phase','pg','pt','pm'])$(id).addEventListener('input',draw);function phase(x){$('phase').value=Math.max(0,Math.min(7,x));draw()}function stop(){if(timer){clearInterval(timer);timer=null}$('play').textContent='播放'}$('prev').onclick=()=>{stop();phase(+$('phase').value-1)};$('next').onclick=()=>{stop();phase(+$('phase').value+1)};$('pr').onclick=()=>{stop();phase(0);for(const k of ['pg','pt','pm'])$(k).checked=true;draw()};$('play').onclick=()=>{if(timer){stop();return}phase(0);$('play').textContent='暂停';timer=setInterval(()=>{let n=+$('phase').value;if(n>=7){stop();return}phase(n+1)},850)};render();draw();
+</script></body></html>
