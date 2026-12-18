@@ -1,5 +1,9 @@
 # Game VFX & Action Studio 8.0 RC1
 
+**[下载 V8.0 RC1 完整安装包](https://github.com/blackshazi-design/game-vfx-prompt-studio/raw/refs/heads/main/game-vfx-prompt-studio-v8.0-rc1.zip)** · [通用 Markdown](references/Universal.md) · [历史版本 V7.0](game-vfx-prompt-studio-v7.0.zip)
+
+下载 ZIP 并解压，打开文件夹后双击 `assets/generator.html` 即可离线使用。
+
 此包基于 V7.0 制作。版本为候选版，V6.1 Pro 仍为正式母版。不会联网调用生成模型。
 
 ## 使用方式
